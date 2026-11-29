@@ -727,6 +727,7 @@ members_only:
         y: 0
         z: 0.9
         w: 0
+    # Clone Next to Trauma - Plain
     members_only_ambient_2:
       possible_model_ids:
       - 48
@@ -743,4 +744,101 @@ members_only:
         x: -0.5
         y: 0
         z: 0.85
+        w: 0
+    # Clone at end of bar - Plain
+    members_only_ambient_3:
+      possible_model_ids:
+        - 48
+      # Position: 776.3942, 10.883924, 664.21387
+      # Rotation: -0.11764799 0 -0.99305534
+      # Position: 776.48645, 10.883924, 664.21387
+      # Rotation: -0.30365318 0 -0.95278263
+      pos:
+        x: 776.5
+        y: 10.883924
+        z: 664.225
+        w: 1
+      rot:
+        x: -0.3
+        y: 0
+        z: -1
+        w: 0
+    # Clone standing looking away from bar - Aqua
+    members_only_ambient_4:
+      possible_model_ids:
+        - 1952
+      # Position: 776.29254, 10.883924, 668.49133
+      # Rotation: 0.5677208 0 0.82322115
+      # Position: 776.53845, 10.883924, 668.3819
+      # Position: 776.645, 10.883924, 668.5086
+      # Rotation: 0.71462137 0 0.6995115
+      # Position: 776.5084, 10.883924, 668.7244
+      # Rotation: 0.7701743 0 0.6378334
+      pos:
+        x: 776.575
+        y: 10.883924
+        z: 668.675
+        w: 1
+      rot:
+        x: 0.7
+        y: 0
+        z: 0.7
+        w: 0
+    # Pantoran Female
+    members_only_ambient_5:
+      possible_model_ids:
+        - 1984
+      # Position: 769.37683, 10.883924, 669.8117
+      # Rotation: -0.71047884 0 -0.70371854
+      # Position: 768.62714, 10.883924, 668.9937
+      # Rotation: -0.67206466 0 -0.7404926
+      # Position: 768.3069, 10.883924, 669.1925
+      # Rotation: -0.43048775 0 -0.9025964
+      # Position: 768.4962, 10.883924, 669.25214
+      # Rotation: -0.58236575 0 -0.81292695
+      pos:
+        x: 768.55
+        y: 10.883924
+        z: 669.25
+        w: 1
+      rot:
+        x: -0.67
+        y: 0
+        z: -0.75
+        w: 0
+    # Clone standing looking towards bar - Orange
+    members_only_ambient_6:
+      possible_model_ids:
+        - 1949
+      # Position: 764.4353, 10.883924, 667.0808
+      # Rotation: 0.8905092 0 -0.4549651
+      # Position: 765.38965, 10.883924, 666.4064
+      # Rotation: 0.8774298 0 -0.47970515
+      pos:
+        x: 765.325
+        y: 10.883924
+        z: 666.25
+        w: 1
+      rot:
+        x: 0.95
+        y: 0
+        z: -0.5
+        w: 0
+    # Clone standing looking towards bar - Plain
+    members_only_ambient_7:
+      possible_model_ids:
+        - 48
+      # Position: 766.85376, 10.883924, 670.34296
+      # Rotation: 0.15384626 0 -0.9880948
+      # Position: 766.85443, 10.883924, 670.2408
+      # Rotation: 0.004610112 0 -0.99998933
+      pos:
+        x: 767.1
+        y: 10.883924
+        z: 670.25
+        w: 1
+      rot:
+        x: 0
+        y: 0
+        z: -1
         w: 0
