@@ -315,30 +315,30 @@ ryloth:
     phase1_clone_2:
       model_id: 624
       pos:
-        x: 584.4494
+        x: 588.5752
         y: 10.01764
-        z: 679.8473
+        z: 683.10767
         w: 1
       rot:
-        x: -0.157272
+        x: 0.15383524
         y: 0
-        z: 0.98755527
+        z: 0.98809654
         w: 0
     clone_nohelmet_2:
       model_id: 2032
       pos:
-        x: 585.8355
-        y: 10.01764
-        z: 680.9734
+        x: 589.45447
+        y: 10.017641
+        z: 685.2576
         w: 1
       rot:
-        x: -0.943864
+        x: -0.66275144
         y: 0
-        z: 0.33033422
+        z: 0.7488394
         w: 0
       stand_animation_id: 2600
     walking_clone_1:
-      model_id: 2032
+      model_id: 624
       pos:
         x: 597.606
         y: 9.930433
@@ -372,12 +372,93 @@ ryloth:
               min_duration_millis: 0
             - speed: 2.5
               animation_id: 2
-              new_pos_offset_x: -13.0303
-              new_pos_offset_y: -0.01
-              new_pos_offset_z: 10.5367
-              new_rot_x: -0.77758
+              new_pos_offset_x: -15.9155
+              new_pos_offset_y: -0.08329
+              new_pos_offset_z: -15.9442
+              new_rot_x: -0.70647
               new_rot_y: 0
-              new_rot_z: 0.62878
+              new_rot_z: -0.70774
+              min_duration_millis: 0
+            - speed: 2.5
+              animation_id: 2
+              new_pos_offset_x: -20.2841
+              new_pos_offset_y: -5.38632
+              new_pos_offset_z: -24.9218
+              new_rot_x: -0.63125
+              new_rot_y: 0
+              new_rot_z: -0.77558
+              min_duration_millis: 0
+            - speed: 2.5
+              animation_id: 2
+              new_pos_offset_x: -13.9807
+              new_pos_offset_y: -2.29672
+              new_pos_offset_z: -14.3886
+              new_rot_x: -0.69687
+              new_rot_y: 0
+              new_rot_z: -0.7172
+              min_duration_millis: 0
+            - speed: 2.5
+              animation_id: 2
+              new_pos_offset_x: -2.2298
+              new_pos_offset_y: -0.44733
+              new_pos_offset_z: -5.1524
+              new_rot_x: -0.39717
+              new_rot_y: 0
+              new_rot_z: -0.91774
+              min_duration_millis: 0
+            - speed: 2.5
+              animation_id: 2
+              new_pos_offset_x: -7.92596
+              new_pos_offset_y: 0.14678
+              new_pos_offset_z: 2.47994
+              new_rot_x: -0.95437
+              new_rot_y: 0
+              new_rot_z: 0.29861
+              min_duration_millis: 0
+            - speed: 2.5
+              animation_id: 2
+              new_pos_offset_x: 14.3822
+              new_pos_offset_y: 1.37401
+              new_pos_offset_z: 15.0537
+              new_rot_x: 0.6908
+              new_rot_y: 0
+              new_rot_z: 0.72305
+              min_duration_millis: 0
+            - speed: 2.5
+              animation_id: 2
+              new_pos_offset_x: 8.94326
+              new_pos_offset_y: 2.73157
+              new_pos_offset_z: 11.0314
+              new_rot_x: 0.62976
+              new_rot_y: 0
+              new_rot_z: 0.77679
+              min_duration_millis: 0
+            - speed: 2.5
+              animation_id: 2
+              new_pos_offset_x: 8.8881
+              new_pos_offset_y: 3.45661
+              new_pos_offset_z: 17.241
+              new_rot_x: 0.45822
+              new_rot_y: 0
+              new_rot_z: 0.88884
+              min_duration_millis: 0
+            - speed: 2.5
+              animation_id: 2
+              new_pos_offset_x: 6.43677
+              new_pos_offset_y: 0.4947
+              new_pos_offset_z: 13.0433
+              new_rot_x: 0.44254
+              new_rot_y: 0
+              new_rot_z: 0.89675
+              min_duration_millis: 0
+            - speed: 2.5
+              animation_id: 2
+              new_pos_offset_x: 8.65533
+              new_pos_offset_y: 0
+              new_pos_offset_z: 12.0945
+              new_rot_x: 0.58197
+              new_rot_y: 0
+              new_rot_z: 0.81321
               min_duration_millis: 0
             - speed: 2.5
               animation_id: 2
@@ -882,14 +963,14 @@ ryloth:
         w: 0
     ryloth_ambient_7:
       possible_model_ids:
-        - 2032
+        - 624
       pos:
-        x: 587.3691
-        y: 10.017641
-        z: 683.0315
+        x: 590.7034
+        y: 10.01764
+        z: 684.9966
         w: 1
       rot:
-        x: -0.57239974
+        x: -0.5538565
         y: 0
-        z: 0.8199747
+        z: 0.8326121
         w: 0
