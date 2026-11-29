@@ -1,11 +1,23 @@
 ---
 members_only:
   dialog_choices:
+    #
+    # General Dialog Options
+    #
+    - button_key: Exit
+      close_dialog: true
+
+    #
+    # Minigames
+    #
     - button_key: Crystal Attunement
       script: !OpenMinigameStageGroup
         stage_group_id: 16000
       close_dialog: true
 
+    #
+    # Lightsaber Construction Chamber
+    #
     - button_key: Ki-Adi-Mundi
       npc_key: ki-adi-mundi
       new_dialog:
@@ -25,3 +37,30 @@ members_only:
         choices:
           - button_key: Crystal Attunement
             button_text_id: 44184
+
+    #
+    # Officers Club
+    #
+    - button_key: Yoda
+      npc_key: yoda
+      new_dialog:
+        dialog_message_id: 17238
+        speaker_animation_id: 2202
+        zoom: 35
+        # UnityEditor.TransformWorldPlacementJSON:{"position":{"x":777.0480346679688,"y":10.924467086791993,"z":-683.1796264648438},"rotation":{"x":0.013202649541199208,"y":0.3925178647041321,"z":-0.007275862619280815,"w":0.9196208119392395},"scale":{"x":1.0,"y":1.0,"z":1.0}}
+        # UnityEditor.TransformWorldPlacementJSON:{"position":{"x":777.0570068359375,"y":10.92442798614502,"z":-683.18896484375},"rotation":{"x":0.013202649541199208,"y":0.3925178647041321,"z":-0.007275862619280815,"w":0.9196208119392395},"scale":{"x":1.0,"y":1.0,"z":1.0}}
+        # UnityEditor.TransformWorldPlacementJSON:{"position":{"x":777.15478515625,"y":10.950308799743653,"z":-682.9364013671875},"rotation":{"x":0.006635650061070919,"y":0.3168606758117676,"z":-0.0038055209442973139,"w":0.9484412670135498},"scale":{"x":1.0,"y":1.0,"z":1.0}}
+        camera_placement:
+          x: 777.054
+          y: 10.915
+          z: 683.18
+          w: 1
+        # 780.8709, 10.0301895, 679.6227
+        look_at:
+          x: 781.1755
+          y: 10.1399
+          z: 678.891
+          w: 1
+        choices:
+          - button_key: Exit
+            button_text_id: 19147

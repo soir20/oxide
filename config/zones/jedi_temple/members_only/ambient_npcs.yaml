@@ -155,9 +155,13 @@ members_only:
         z: -1
         w: 0
       stand_animation_id: 2530
+
     #
     # Members
     #
+    #
+    # Source Videos
+    # Use for initial setup, but is not an actual screen recording: https://youtu.be/HVihVQEis2w?si=VaOOe_OCg5sE5Knu
     max_rebo:
       model_id: 1014
       name_id: 4782
@@ -195,6 +199,44 @@ members_only:
       one_shot_interaction:
         one_shot_animation_id: 3113
         duration_millis: 10000
+    # https://youtu.be/Ckt3tI3BPDo?si=CzNGtqdAxwvSK038
+    # This video confirms the cursor: https://youtu.be/HVihVQEis2w?si=HPHGOM2nn8-49I5J
+    # Rankara video: https://youtu.be/nCZD96qo9II?si=h2T9_fTXO49Rs1cb
+    # Adjust slightly and fix camera pointing to for dialog
+    yoda:
+      key: yoda
+      model_id: 1017
+      name_id: 17237
+      scale: 1.2
+      # Position: 778.4486, 10.032044, 681.06036
+      # Rotation: -0.5534754 0 0.83286554
+      # Position: 778.3888, 10.032458, 681.29865
+      # Rotation: -0.57523847 0 0.8179858
+      # Position: 778.1193, 10.032407, 681.29626
+      # Rotation: -0.6798589 0 0.733343
+      # Position: 778.5714, 10.032034, 681.04266
+      # Rotation: -0.61038345 0 0.7921061
+      # Position: 778.4552, 10.032324, 681.2163
+      # Rotation: -0.7081253 0 0.7060868
+      pos:
+        x: 778.449
+        y: 10.032044
+        z: 681.28
+        w: 1
+      # To rotate counter clockwise
+      # x Increase (decrease in negatives), Z Increase
+      # Originally x: -0.75 and z: 0.75 which was really close
+      rot:
+        x: -0.75
+        y: 0
+        z: 0.8
+        w: 0
+      stand_animation_id: 2201
+      cursor: 53
+      enable_interact_popup: true
+      one_shot_interaction:
+        dialog_option_key: Yoda
+        duration_millis: 1
     clone_guard_members_only_1:
       model_id: 1936
       pos:
@@ -258,7 +300,7 @@ members_only:
         duration_millis: 4000
       interact_radius: 6
       auto_interact_radius: 5
-    liftable_crate:
+    members_only_liftable_crate:
       model_id: 825
       pos:
         x: 816.7
@@ -402,7 +444,7 @@ members_only:
       move_to_interact_offset: 4.9
       one_shot_interaction:
         script: !OpenMinigameStageGroup
-          stage_group_id: 20000
+          stage_group_id: 89
         duration_millis: 1
     members_only_arcade_machine_fleet_commander_popup:
       model_id: 44
@@ -423,7 +465,7 @@ members_only:
       interact_radius: 5
       one_shot_interaction:
         script: !OpenMinigameStageGroup
-          stage_group_id: 20000
+          stage_group_id: 89
         duration_millis: 1
     members_only_arcade_machine_force_connection:
       terrain_object_id: 1359413047
@@ -537,7 +579,7 @@ members_only:
       move_to_interact_offset: 4.9
       one_shot_interaction:
         script: !OpenMinigameStageGroup
-          stage_group_id: 13000
+          stage_group_id: 55
         duration_millis: 1
     members_only_arcade_machine_republic_gunship_popup:
       model_id: 44
@@ -558,7 +600,7 @@ members_only:
       interact_radius: 5
       one_shot_interaction:
         script: !OpenMinigameStageGroup
-          stage_group_id: 13000
+          stage_group_id: 55
         duration_millis: 1
     members_only_arcade_machine_mine_buster_1:
       terrain_object_id: 1281995748
@@ -582,7 +624,7 @@ members_only:
       move_to_interact_offset: 4.9
       one_shot_interaction:
         script: !OpenMinigameStageGroup
-          stage_group_id: 21000
+          stage_group_id: 54
         duration_millis: 1
     members_only_arcade_machine_mine_buster_1_popup:
       model_id: 44
@@ -603,7 +645,7 @@ members_only:
       interact_radius: 5
       one_shot_interaction:
         script: !OpenMinigameStageGroup
-          stage_group_id: 21000
+          stage_group_id: 54
         duration_millis: 1
     members_only_arcade_machine_mine_buster_2:
       terrain_object_id: 1281995747
@@ -627,7 +669,7 @@ members_only:
       move_to_interact_offset: 4.9
       one_shot_interaction:
         script: !OpenMinigameStageGroup
-          stage_group_id: 21000
+          stage_group_id: 54
         duration_millis: 1
     members_only_arcade_machine_mine_buster_2_popup:
       model_id: 44
@@ -648,5 +690,57 @@ members_only:
       interact_radius: 5
       one_shot_interaction:
         script: !OpenMinigameStageGroup
-          stage_group_id: 21000
+          stage_group_id: 54
         duration_millis: 1
+    # Aqua shoulder pads clone (bald) near bar
+    members_only_ambient_1:
+      possible_model_ids:
+      - 1947
+      # Position: 770.92664, 10.883924, 666.58624
+      # Rotation: -0.7395916 0 -0.6730559
+      # Position: 770.8751, 10.883924, 666.65454
+      # Rotation: -0.56015754 0 -0.828386
+      pos:
+        x: 770.9
+        y: 10.883924
+        z: 666.6
+        w: 1
+      rot:
+        x: -0.75
+        y: 0
+        z: -0.67
+        w: 0
+    members_only_trauma:
+      possible_model_ids:
+      - 1336
+      # Position: 769.4008, 10.883924, 664.69214
+      # Rotation: 0.4673016 0 0.884098
+      # Position: 769.46893, 10.883924, 664.6067
+      # Rotation: 0.40737024 0 0.9132631
+      pos:
+        x: 769.425
+        y: 10.883924
+        z: 664.6
+        w: 1
+      rot:
+        x: 0.5
+        y: 0
+        z: 0.9
+        w: 0
+    members_only_ambient_2:
+      possible_model_ids:
+      - 48
+      # Position: 766.9744, 10.883924, 664.46027
+      # Rotation: -0.76564586 0 0.6432623
+      # Position: 767.16174, 10.883924, 664.695
+      # Rotation: -0.7589512 0 0.65114754
+      pos:
+        x: 767.15
+        y: 10.883924
+        z: 664.695
+        w: 1
+      rot:
+        x: -0.5
+        y: 0
+        z: 0.85
+        w: 0
