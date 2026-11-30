@@ -1756,7 +1756,7 @@ jedi_temple:
         x: 1312.7188
         y: 10.038356
         z: 249.45
-        w: 1.0
+        w: 1
       rot:
         x: -0.3
         y: 0
@@ -1765,12 +1765,12 @@ jedi_temple:
       stand_animation_id: 2201
       cursor: 53
       interact_radius: 5.3
-      enable_interact_popup: true
       one_shot_interaction:
         dialog_option_key: Commander Wolffe
         duration_millis: 1
     main_hall_ambient_1:
-      model_id: 2025
+      possible_model_ids:
+        - 2025
       pos:
         x: 1290.2277
         y: 10.038905
@@ -1855,7 +1855,8 @@ jedi_temple:
       first_possible_procedures: [empty]
       synchronize_with: main_hall_juggling_jedi
     main_hall_ambient_2:
-      model_id: 2011
+      possible_model_ids:
+        - 2011
       pos:
         x: 1275.3751
         y: 9.677814
@@ -1867,7 +1868,8 @@ jedi_temple:
         z: -0.9437743
         w: 0
     main_hall_ambient_3:
-      model_id: 2003
+      possible_model_ids:
+        - 2003
       pos:
         x: 1276.7377
         y: 9.677272
@@ -1879,7 +1881,8 @@ jedi_temple:
         z: 0.9240444
         w: 0
     main_hall_ambient_4:
-      model_id: 2022
+      possible_model_ids:
+        - 2022
       pos:
         x: 1263.0415
         y: 10.077163
@@ -1891,7 +1894,8 @@ jedi_temple:
         z: -0.99533343
         w: 0
     main_hall_ambient_5:
-      model_id: 2017
+      possible_model_ids:
+        - 2017
       pos:
         x: 1264.951
         y: 10.038356
@@ -1909,7 +1913,8 @@ jedi_temple:
               min_duration_millis: 2000
             - min_duration_millis: 4000
     main_hall_ambient_6:
-      model_id: 1882
+      possible_model_ids:
+        - 1882
       pos:
         x: 1261.5084
         y: 10.038356
@@ -1937,7 +1942,6 @@ jedi_temple:
         z: -1
         w: 0
       cursor: 53
-      enable_interact_popup: true
       one_shot_interaction:
         dialog_option_key: Main Hall Recruiter
         duration_millis: 1
