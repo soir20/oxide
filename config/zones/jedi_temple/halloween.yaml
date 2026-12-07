@@ -303,7 +303,7 @@ jedi_temple:
         x: -0.8070982
         y: 0
         z: -0.5904171
-        w: 0.0
+        w: 0
       cursor: 54
       notification_icon: 28
       tickable_procedures: *halloween_tickable_procedures
@@ -325,7 +325,7 @@ jedi_temple:
         x: 0.5834988
         y: 0
         z: 0.81211406
-        w: 0.0
+        w: 0
       cursor: 54
       notification_icon: 12
       tickable_procedures: *halloween_tickable_procedures
