@@ -7,8 +7,8 @@ jedi_temple:
       enable_gravity: false
       pos:
         x: 915.825
-        y: 150.0
-        z: 1563.0
+        y: 150
+        z: 1563
         w: 1
       rot:
         x: -1
@@ -42,8 +42,8 @@ jedi_temple:
       enable_gravity: false
       pos:
         x: 915.825
-        y: 150.0
-        z: 1563.0
+        y: 150
+        z: 1563
         w: 1
       rot:
         x: -1
@@ -58,9 +58,9 @@ jedi_temple:
       head_customization_override: Events_Halloween_JediTemple_Archives_Group_01.adr
       enable_gravity: false
       pos:
-        x: 1724.0
-        y: 10.0
-        z: 1694.0
+        x: 1724
+        y: 10
+        z: 1694
         w: 1
       rot:
         x: -1
@@ -75,9 +75,9 @@ jedi_temple:
       model_id: 94
       enable_gravity: false
       pos:
-        x: 1724.0
-        y: 10.0
-        z: 1694.0
+        x: 1724
+        y: 10
+        z: 1694
         w: 1
       rot:
         x: -1
@@ -92,9 +92,9 @@ jedi_temple:
       head_customization_override: Events_Halloween_JediTemple_Workshop_Group_01.adr
       enable_gravity: false
       pos:
-        x: -348.0
-        y: 10.0
-        z: 1784.0
+        x: -348
+        y: 10
+        z: 1784
         w: 1
       rot:
         x: 0
@@ -109,9 +109,9 @@ jedi_temple:
       model_id: 94
       enable_gravity: false
       pos:
-        x: -348.0
-        y: 10.0
-        z: 1784.0
+        x: -348
+        y: 10
+        z: 1784
         w: 1
       rot:
         x: 0
@@ -127,8 +127,8 @@ jedi_temple:
       enable_gravity: false
       pos:
         x: 1280.825
-        y: 10.0
-        z: 257.0
+        y: 10
+        z: 257
         w: 1
       rot:
         x: -1
@@ -144,8 +144,8 @@ jedi_temple:
       enable_gravity: false
       pos:
         x: 1280.825
-        y: 10.0
-        z: 257.0
+        y: 10
+        z: 257
         w: 1
       rot:
         x: -1
@@ -161,8 +161,8 @@ jedi_temple:
       enable_gravity: false
       pos:
         x: 135.75
-        y: 10.0
-        z: 380.0
+        y: 10
+        z: 380
         w: 1
       rot:
         x: -1
@@ -178,8 +178,8 @@ jedi_temple:
       enable_gravity: false
       pos:
         x: 135.75
-        y: 10.0
-        z: 380.0
+        y: 10
+        z: 380
         w: 1
       rot:
         x: -1
@@ -194,7 +194,7 @@ jedi_temple:
       head_customization_override: Events_Halloween_JediTemple_Hangar_Group_01.adr
       enable_gravity: false
       pos:
-        x: 193.0
+        x: 193
         y: 9.9
         z: -191.03
         w: 1
@@ -211,7 +211,7 @@ jedi_temple:
       model_id: 94
       enable_gravity: false
       pos:
-        x: 193.0
+        x: 193
         y: 9.9
         z: -191.03
         w: 1
@@ -228,9 +228,9 @@ jedi_temple:
       head_customization_override: Events_Halloween_JediTemple_WarRoom_Group_01.adr
       enable_gravity: false
       pos:
-        x: 641.0
-        y: 10.0
-        z: 1.0
+        x: 641
+        y: 10
+        z: 1
         w: 1
       rot:
         x: -1
@@ -245,9 +245,9 @@ jedi_temple:
       model_id: 94
       enable_gravity: false
       pos:
-        x: 641.0
-        y: 10.0
-        z: 1.0
+        x: 641
+        y: 10
+        z: 1
         w: 1
       rot:
         x: -1
@@ -263,8 +263,8 @@ jedi_temple:
       enable_gravity: false
       pos:
         x: -115.2
-        y: 10.0
-        z: 1266.0
+        y: 10
+        z: 1266
         w: 1
       rot:
         x: 0
@@ -280,8 +280,8 @@ jedi_temple:
       enable_gravity: false
       pos:
         x: -115.2
-        y: 10.0
-        z: 1266.0
+        y: 10
+        z: 1266
         w: 1
       rot:
         x: 0
@@ -319,7 +319,7 @@ jedi_temple:
       pos:
         x: 152.5
         y: 6.823141
-        z: 406.0
+        z: 406
         w: 1
       rot:
         x: 0.5834988
