@@ -857,24 +857,65 @@ members_only:
         y: 0
         z: -1
         w: 0
-
-    #
-    # Camera Angle NPC - To be removed
-    #
-    camera_angle_npc:
-      key: camera_angle_npc
-      model_id: 48
-      # Position: 781.1131, 10.024177, 675.30963
-      # Rotation: 0.02674849 0 0.99964225
+    # Position: 789.28046, 10.035043, 664.46564
+    # Rotation: 0.02807127 0 0.99960595
+    members_only_three_interactible_crates:
+      model_id: 187
       pos:
-        x: 781
-        y: 10.024177
-        z: 675
+        x: 789.1
+        y: 10.035043
+        z: 664.5
         w: 1
       rot:
-        x: 0
+        x: 0.025
         y: 0
-        z: 1
+        z: -1
+        w: 0
+      stand_animation_id: 2301
+      cursor: 54
+      enable_interact_popup: false
+      interact_radius: 5
+      move_to_interact_offset: 4.9
+      one_shot_interaction:
+        player_reaction:
+          animation_id: 3014
+        one_shot_animation_id: 2302
+        duration_millis: 8000
+    #
+    # Orange Clone behind Yoda in dialog
+    # Currently set up as a Camera Positioning NPC for getting proper angles
+    #
+    members_only_ambient_8:
+      key: camera_angle_npc
+      possible_model_ids:
+        - 1949
+      # Position: 781.1131, 10.024177, 675.30963
+      # Rotation: 0.02674849 0 0.99964225
+      # Position: 784.8752, 10.025346, 671.7314
+      # Rotation: 0.027445 0 0.99962336
+      # Position: 784.13, 10.023848, 672.1393
+      # Rotation: -0.013740566 0 0.9999056
+      # Position: 784.7115, 10.025408, 672.95514
+      # Rotation: 0.012577383 0 0.99992096
+      # Position: 783.6475, 10.024543, 673.2466
+      # Rotation: 0.16729957 0 0.98590606
+      # Position: 783.6307, 10.023953, 672.7347
+      # Rotation: 0.049977887 0 0.99875027
+      # Position: 783.8236, 10.024669, 673.1829
+      # Rotation: 0.2575126 0 0.9662749
+      # Position: 783.77765, 10.024708, 673.2639
+      # Rotation: 0.15143159 0 0.9884677
+      # Position: 783.8027, 10.0247345, 673.26245
+      # Rotation: 0.29464197 -0 0.9556077
+      pos:
+        x: 783.795
+        y: 10.023543
+        z: 673.2485
+        w: 1
+      rot:
+        x: 0.3
+        y: 0
+        z: 0.95
         w: 0
       cursor: 53
       one_shot_interaction:
