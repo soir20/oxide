@@ -161,7 +161,8 @@ members_only:
     #
     #
     # Source Videos
-    # Use for initial setup, but is not an actual screen recording: https://youtu.be/HVihVQEis2w?si=VaOOe_OCg5sE5Knu
+    # Use for initial setup, but is not an actual screen recording:
+    # https://youtu.be/HVihVQEis2w?si=VaOOe_OCg5sE5Knu
     max_rebo:
       model_id: 1014
       name_id: 4782
@@ -695,7 +696,7 @@ members_only:
     # Aqua shoulder pads clone (bald) near bar
     members_only_ambient_1:
       possible_model_ids:
-      - 1947
+        - 1947
       # Position: 770.92664, 10.883924, 666.58624
       # Rotation: -0.7395916 0 -0.6730559
       # Position: 770.8751, 10.883924, 666.65454
@@ -712,7 +713,7 @@ members_only:
         w: 0
     members_only_trauma:
       possible_model_ids:
-      - 1336
+        - 1336
       # Position: 769.4008, 10.883924, 664.69214
       # Rotation: 0.4673016 0 0.884098
       # Position: 769.46893, 10.883924, 664.6067
@@ -730,7 +731,7 @@ members_only:
     # Clone Next to Trauma - Plain
     members_only_ambient_2:
       possible_model_ids:
-      - 48
+        - 48
       # Position: 766.9744, 10.883924, 664.46027
       # Rotation: -0.76564586 0 0.6432623
       # Position: 767.16174, 10.883924, 664.695
@@ -856,8 +857,6 @@ members_only:
         y: 0
         z: -1
         w: 0
-
-
 
     #
     # Camera Angle NPC - To be removed
