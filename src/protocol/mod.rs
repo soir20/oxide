@@ -164,6 +164,13 @@ enum SendTime {
     NeverSent,
 }
 
+#[derive(Clone, Copy, PartialEq)]
+enum ReorderAction {
+    Hold,
+    Drop,
+    DropWithoutAck,
+}
+
 struct PendingPacket {
     needs_send: bool,
     packet: Packet,
@@ -313,12 +320,17 @@ impl Channel {
                 // Add out-of-order packets to a separate queue until the expected
                 // packets arrive.
                 if sequence_number != self.next_client_sequence {
-                    if self.save_for_reorder(sequence_number) {
+                    let reorder_action = self.reorder_action(sequence_number);
+                    if reorder_action == ReorderAction::Hold {
                         self.reordered_packets.insert(sequence_number, packet);
                     }
 
-                    // Ack single packet in case the client didn't receive the ack
-                    self.acknowledge_one(sequence_number, server_options);
+                    // Ack single packet in case the client didn't receive the ack. A packet that
+                    // was dropped only because the queue is full stays unacknowledged, so the
+                    // client sends it again instead of treating it as delivered
+                    if reorder_action != ReorderAction::DropWithoutAck {
+                        self.acknowledge_one(sequence_number, server_options);
+                    }
 
                     continue;
                 }
@@ -530,7 +542,7 @@ impl Channel {
         next_sequence
     }
 
-    fn save_for_reorder(&self, sequence_number: SequenceNumber) -> bool {
+    fn reorder_action(&self, sequence_number: SequenceNumber) -> ReorderAction {
         let max_sequence_number = self.next_client_sequence.wrapping_add(self.recency_limit);
 
         // If the max is smaller, the sequence numbers wrapped around
@@ -544,7 +556,13 @@ impl Channel {
             }
         };
 
-        should_reorder && self.reordered_packets.len() < self.max_reordered_packets_queued
+        let has_room = self.reordered_packets.len() < self.max_reordered_packets_queued;
+        let is_held = self.reordered_packets.contains_key(&sequence_number);
+        match (should_reorder, has_room || is_held) {
+            (true, true) => ReorderAction::Hold,
+            (true, false) => ReorderAction::DropWithoutAck,
+            (false, _) => ReorderAction::Drop,
+        }
     }
 
     fn should_client_ack(
@@ -706,5 +724,98 @@ impl Channel {
             self.time_until_resend = self.last_round_trip_times[self.selected_round_trip_index]
                 .min(self.max_time_until_resend);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn server_options() -> ServerOptions {
+        serde_yaml::from_str(include_str!("../../config/server.yaml"))
+            .expect("The server config should parse")
+    }
+
+    fn channel(server_options: &ServerOptions) -> Channel {
+        Channel::new(
+            "127.0.0.1:1".parse().expect("The address should parse"),
+            BufferSize::default(),
+            server_options.packet_recency_limit,
+            server_options.max_reordered_packets_queued,
+            Duration::from_millis(server_options.default_millis_until_resend),
+            server_options.max_round_trip_entries,
+            server_options.desired_resend_pct,
+            Duration::from_millis(server_options.max_millis_until_resend),
+        )
+    }
+
+    fn acknowledged_sequences(channel: &Channel) -> Vec<SequenceNumber> {
+        channel
+            .send_queue
+            .iter()
+            .filter_map(|pending| match pending.packet {
+                Packet::Ack(sequence_number) => Some(sequence_number),
+                _ => None,
+            })
+            .collect()
+    }
+
+    #[test]
+    fn test_full_reorder_queue_leaves_packet_unacknowledged() {
+        let server_options = server_options();
+        let mut channel = channel(&server_options);
+
+        let queued = server_options.max_reordered_packets_queued;
+        let held_sequences = 1..=u16::try_from(queued).expect("The queue limit should fit");
+        let unsaved_sequence = u16::try_from(queued).expect("The queue limit should fit") + 1;
+        channel.receive_queue.extend(
+            held_sequences
+                .chain(std::iter::once(unsaved_sequence))
+                .map(|sequence_number| Packet::Data(sequence_number, Vec::new())),
+        );
+        let packet_count = u8::try_from(channel.receive_queue.len()).expect("Few packets");
+        channel.process_next(packet_count, &server_options);
+
+        let acknowledged = acknowledged_sequences(&channel);
+        assert_eq!(acknowledged.len(), queued);
+        assert!(
+            !acknowledged.contains(&unsaved_sequence),
+            "A packet that was dropped must be sent again"
+        );
+    }
+
+    #[test]
+    fn test_already_processed_packet_is_acknowledged_again() {
+        let server_options = server_options();
+        let mut channel = channel(&server_options);
+        channel.next_client_sequence = 5;
+        channel.receive_queue.push_back(Packet::Data(3, Vec::new()));
+        channel.process_next(1, &server_options);
+
+        assert_eq!(acknowledged_sequences(&channel), vec![3]);
+    }
+
+    #[test]
+    fn test_held_packet_is_acknowledged_again_when_queue_is_full() {
+        let server_options = server_options();
+        let mut channel = channel(&server_options);
+
+        let queued = u16::try_from(server_options.max_reordered_packets_queued)
+            .expect("The queue limit should fit");
+        channel
+            .receive_queue
+            .extend((1..=queued).map(|sequence_number| Packet::Data(sequence_number, Vec::new())));
+        channel.receive_queue.push_back(Packet::Data(1, Vec::new()));
+        let packet_count = u8::try_from(channel.receive_queue.len()).expect("Few packets");
+        channel.process_next(packet_count, &server_options);
+
+        let acknowledged = acknowledged_sequences(&channel);
+        assert_eq!(
+            acknowledged
+                .iter()
+                .filter(|&&sequence| sequence == 1)
+                .count(),
+            2
+        );
     }
 }
