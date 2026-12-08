@@ -2969,7 +2969,7 @@ jedi_temple:
     workshop_damaged_battle_droid:
       model_id: 1065
       pos:
-        x: -336.9498
+        x: -336.7
         y: 11.457644
         z: 1781.624
         w: 1
@@ -2992,13 +2992,284 @@ jedi_temple:
       model_id: 1612
       texture_alias: Green
       pos:
-        x: -349.7
-        y: 16.736858
-        z: 1775.4
+        x: -349.45
+        y: 16.759302
+        z: 1775.65
         w: 1
       rot:
         x: 0.65553665
         y: 0
         z: 0.7551633
         w: 0
-      stand_animation_id: 661
+    workshop_npc_8:
+      model_id: 233
+      pos:
+        x: -358.7956
+        y: 10.12735
+        z: 1793.2307
+        w: 1
+      rot:
+        x: 0
+        y: 0
+        z: 1
+        w: 0
+    eeth_koth:
+      model_id: 406
+      key: eeth_koth
+      name_id: 9628
+      name_offset_x: -0.3
+      show_name: true
+      pos:
+        x: -350.1
+        y: 10.852621
+        z: 1777.2264
+        w: 1
+      rot:
+        x: 0.6675611
+        y: 0
+        z: 0.74455494
+        w: 0
+      stand_animation_id: 2201
+      cursor: 53
+      enable_interact_popup: true
+      notification_icon: 28
+      one_shot_interaction:
+        dialog_option_key: Eeth Koth
+        duration_millis: 1
+    # Death Star droid next to Eeth Koth
+    death_star_droid_next_to_eeth:
+      model_id: 1082
+      name_id: 1592
+      show_name: false
+      pos:
+        x: -350.78683
+        y: 10.195115
+        z: 1777.4503
+        w: 1
+      rot:
+        x: -0.99802643
+        y: 0
+        z: -0.0627949
+        w: 0
+    commander_bly:
+      model_id: 906
+      key: commander_bly
+      name_id: 264
+      name_offset_x: -0.3
+      show_name: true
+      pos:
+        x: -328.75
+        y: 10.12721
+        z: 1780.3
+        w: 1
+      rot:
+        x: -0.8
+        y: 0
+        z: 0.6
+        w: 0
+      stand_animation_id: 2222
+      cursor: 53
+      enable_interact_popup: false
+      notification_icon: 21
+      one_shot_interaction:
+        dialog_option_key: Commander Bly
+        duration_millis: 1
+    commander_gree:
+      model_id: 905
+      key: commander_gree
+      name_id: 12963
+      name_offset_x: -0.3
+      show_name: true
+      pos:
+        x: -330.5
+        y: 10.185172
+        z: 1790.305
+        w: 1
+      rot:
+        x: -0.9442064
+        y: 0
+        z: -0.32935417
+        w: 0
+      stand_animation_id: 2224
+      cursor: 53
+      enable_interact_popup: false
+      notification_icon: 23
+      one_shot_interaction:
+        dialog_option_key: Commander Gree
+        duration_millis: 1
+    workshop_button_for_magnet:
+      model_id: 1025
+      terrain_object_id: 1281129610
+      use_terrain_model: false
+      enable_gravity: false
+      pos:
+        x: -327.2294
+        y: 10.1373
+        z: 1781.724
+        w: 1
+      rot:
+        x: 0
+        y: -179.1
+        z: 0
+        w: 0
+      stand_animation_id: 2301
+      cursor: 54
+      enable_interact_popup: false
+      interact_radius: 5
+      move_to_interact_offset: 4
+      one_shot_interaction:
+        player_reaction:
+          animation_id: 3014
+        one_shot_animation_id: 2302
+        duration_millis: 1000
+      triggered_npc_keys_on_interact:
+        - workshop_astromech_for_magnet
+    workshop_astromech_for_magnet:
+      key: workshop_astromech_for_magnet
+      model_id: 1081
+      name_id: 5
+      show_name: false
+      pos:
+        x: -328.15
+        y: 10.12735
+        z: 1784.528
+        w: 1
+      rot:
+        x: -1
+        y: 0
+        z: 0
+        w: 0
+      stand_animation_id: 2540
+      one_shot_interaction:
+        one_shot_animation_id: 2541
+        duration_millis: 1000
+    # mission_terminal:
+    #   model_id: 2729
+    #   name_id: 60078
+    #   show_name: true
+    #   name_offset_x: 0.5
+    #   pos:
+    #     x: -352.02527
+    #     y: 10.228451
+    #     z: 1792.9305
+    #     w: 1
+    #   rot:
+    #     x: 0.03337458
+    #     y: 0
+    #     z: -0.98816806
+    #     w: 0
+    #   cursor: 54
+    #   enable_interact_popup: true
+    death_star_droid:
+      model_id: 1082
+      name_id: 1592
+      show_name: false
+      pos:
+        x: -354.09878
+        y: 10.228451
+        z: 1789.6149
+        w: 1
+      rot:
+        x: -0.3495056
+        y: 0
+        z: 0.9369341
+        w: 0
+    human_droid_head_hydrospanner:
+      model_id: 969
+      pos:
+        x: -354.15303
+        y: 10.228451
+        z: 1792.0336
+        w: 1
+      rot:
+        x: 0.60764486
+        y: 0
+        z: -0.7942088
+        w: 0
+      stand_animation_id: 2556
+    wip_jedi:
+      model_id: 1979
+      pos:
+        x: -355.41287
+        y: 10.228451
+        z: 1790.142
+        w: 1
+      rot:
+        x: -0.77113456
+        y: 0
+        z: 0.63667226
+        w: 0
+      stand_animation_id: 0
+    orange_clone:
+      model_id: 1949
+      pos:
+        x: -358.01718
+        y: 10.201204
+        z: 1793.2307
+        w: 1
+      rot:
+        x: 0.016753824
+        y: 0
+        z: 0.99985963
+        w: 0
+      stand_animation_id: 2556
+    # Togruta by terminal
+    togruta_by_terminal:
+      model_id: 1998
+      pos:
+        x: -328.8
+        y: 10.12149
+        z: 1774.6389
+        w: 1
+      rot:
+        x: 0.9
+        y: 0
+        z: 0.4
+        w: 0
+      stand_animation_id: 2540
+      tickable_procedures:
+        nod:
+          is_interruptible: false
+          steps:
+            - one_shot_animation_id: 3008
+              min_duration_millis: 1000
+        empty:
+          weight: 588
+          steps:
+            - min_duration_millis: 15000
+    # Zabrak at table
+    workshop_ambient_1:
+      possible_model_ids:
+        - 2025
+      pos:
+        x: -336.8
+        y: 10.24573
+        z: 1783.5
+        w: 1
+      rot:
+        x: 0.20
+        y: 0
+        z: -0.97
+        w: 0
+    # workshop_crafting_station:
+    #   terrain_object_id: 1355433936
+    #   model_id: 2748
+    #   name_id: 60170
+    #   show_name: false
+    #   use_terrain_model: false
+    #   enable_gravity: false
+    #   pos:
+    #     x: -341.5
+    #     y: 10.0896
+    #     z: 1791.3
+    #     w: 1
+    #   rot:
+    #     x: 0
+    #     y: 0
+    #     z: 0
+    #     w: 0
+    #   cursor: 54
+    #   notification_icon: 53
+    #   one_shot_interaction:
+    #     dialog_option_key: Crafting Station
+    #     duration_millis: 1
