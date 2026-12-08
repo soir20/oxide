@@ -6,9 +6,9 @@ members_only:
       head_customization_override: Events_LifeDay_Members_Club_Group_01.adr
       enable_gravity: false
       pos:
-        x: 782.7
-        y: 10.0
-        z: 680.0
+        x: 783
+        y: 10
+        z: 680
         w: 1
       rot:
         x: 0
@@ -41,9 +41,9 @@ members_only:
       model_id: 94
       enable_gravity: false
       pos:
-        x: 782.7
-        y: 10.0
-        z: 680.0
+        x: 783
+        y: 10
+        z: 680
         w: 1
       rot:
         x: 0
@@ -58,9 +58,9 @@ members_only:
       head_customization_override: Events_LifeDay_Members_LightsaberConstructoin_Group_01.adr
       enable_gravity: false
       pos:
-        x: 1480.0
-        y: 70.0
-        z: 906.0
+        x: 1480
+        y: 70
+        z: 906
         w: 1
       rot:
         x: -0.1736
@@ -75,9 +75,9 @@ members_only:
       model_id: 94
       enable_gravity: false
       pos:
-        x: 1480.0
-        y: 70.0
-        z: 906.0
+        x: 1480
+        y: 70
+        z: 906
         w: 1
       rot:
         x: -0.1736
