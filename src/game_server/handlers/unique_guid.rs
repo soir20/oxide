@@ -26,6 +26,7 @@ pub const AMBIENT_NPC_DISCRIMINANT: u8 = 0x10;
 pub const FIXTURE_DISCRIMINANT: u8 = 0x20;
 pub const MOUNT_DISCRIMINANT: u8 = 0x30;
 pub const SABER_DUEL_DISCRIMINANT: u8 = 0x40;
+pub const SPEEDER_RACE_DISCRIMINANT: u8 = 0x50;
 
 pub fn npc_guid(discriminant: u8, zone_guid: u64, index: u16) -> u64 {
     ((discriminant as u64) << 56) | ((index as u64) << 40) | zone_guid
@@ -52,4 +53,9 @@ pub fn mount_guid(rider: u64) -> u64 {
 
 pub fn saber_duel_opponent_guid(player_guid: u32) -> u64 {
     ((SABER_DUEL_DISCRIMINANT as u64) << 56) | player_guid as u64
+}
+
+// Speeder NPCs are not added to characters table, so they only need to be indexed within match
+pub fn speeder_race_npc_guid(index: u8) -> u64 {
+    ((SPEEDER_RACE_DISCRIMINANT as u64) << 56) | ((index as u64) << 4)
 }

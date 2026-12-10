@@ -65,6 +65,7 @@ use rand::Rng;
 
 use crate::config::ConfigError;
 use crate::game_server::handlers::combat::{load_enemy_types, EnemyTypeConfig};
+use crate::game_server::handlers::speeder_race::SpeederRaceCourse;
 use crate::game_server::handlers::store::{redirect_packets, ItemCostMap};
 use crate::game_server::handlers::tick::reset_daily_minigames;
 use crate::game_server::navmesh::config::{load_bvhs, load_navmeshes};
@@ -204,6 +205,7 @@ pub struct GameServer {
     minigames: AllMinigameConfigs,
     mounts: BTreeMap<u32, MountConfig>,
     navmeshes: HashMap<String, (Navmesh, Collision)>,
+    speeder_courses: HashMap<i32, SpeederRaceCourse>,
     points_of_interest: BTreeMap<u32, (u8, PointOfInterestConfig)>,
     start_time: Instant,
     utc_offset: UtcOffset,
@@ -218,6 +220,7 @@ impl GameServer {
         let (templates, zones, points_of_interest) = load_zones(config_dir)?;
         let (items, mut costs) = load_items(config_dir, &abilities)?;
         let item_groups = load_item_groups(config_dir, &items, &mut costs)?;
+        let (minigames, speeder_courses) = load_all_minigames(config_dir, &bvhs)?;
         Ok(GameServer {
             abilities,
             categories: load_categories(config_dir)?,
@@ -233,9 +236,10 @@ impl GameServer {
             item_groups: ItemGroupDefinitions {
                 definitions: item_groups,
             },
-            minigames: load_all_minigames(config_dir)?,
+            minigames,
             mounts: load_mounts(config_dir)?,
             navmeshes: load_navmeshes(config_dir, &bvhs)?,
+            speeder_courses,
             points_of_interest,
             start_time: Instant::now(),
             utc_offset,
@@ -886,6 +890,10 @@ impl GameServer {
 
     pub fn navmeshes(&self) -> &HashMap<String, (Navmesh, Collision)> {
         &self.navmeshes
+    }
+
+    pub fn speeder_courses(&self) -> &HashMap<i32, SpeederRaceCourse> {
+        &self.speeder_courses
     }
 
     pub fn points_of_interest(&self) -> &BTreeMap<u32, (u8, PointOfInterestConfig)> {

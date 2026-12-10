@@ -36,6 +36,10 @@ use crate::{
             lock_enforcer::CharacterTableReadHandle,
             saber_duel::{process_saber_duel_packet, SaberDuelConfig, SaberDuelGame},
             saber_strike::start_saber_strike,
+            speeder_race::{
+                load_racing_graphs, process_speeder_race_packet, SpeederRaceCourse,
+                SpeederRaceGame, SpeederRaceStageConfig,
+            },
             zone::ZoneInstance,
         },
         packets::{
@@ -263,6 +267,7 @@ pub enum MinigameType {
         saber_strike_stage_id: u32,
     },
     SaberDuel(Arc<SaberDuelConfig>),
+    SpeederRace(Arc<SpeederRaceStageConfig>),
 }
 
 impl MinigameType {
@@ -403,6 +408,19 @@ impl SharedMinigameData {
             .remove_player(player, minigame_status, minigame_stats)
     }
 
+    pub fn removal_recipients_to_skip(&self, player: u32) -> Vec<u32> {
+        self.data.removal_recipients_to_skip(player)
+    }
+
+    pub fn restore_removed_player(
+        &mut self,
+        player: u32,
+        character_add_packets: impl FnOnce(Pos) -> Vec<Vec<u8>>,
+    ) {
+        self.data
+            .restore_removed_player(player, character_add_packets)
+    }
+
     pub fn characters(
         &mut self,
         instance_guid: u64,
@@ -444,6 +462,7 @@ impl
                 SharedMinigameDataTickableIndex::Tickable
             }
             SharedMinigameTypeData::SaberDuel { .. } => SharedMinigameDataTickableIndex::Tickable,
+            SharedMinigameTypeData::SpeederRace { .. } => SharedMinigameDataTickableIndex::Tickable,
             _ => SharedMinigameDataTickableIndex::NotTickable,
         }
     }
@@ -477,6 +496,9 @@ pub enum SharedMinigameTypeData {
     SaberDuel {
         game: Box<SaberDuelGame>,
     },
+    SpeederRace {
+        game: Box<SpeederRaceGame>,
+    },
     #[default]
     None,
 }
@@ -485,10 +507,13 @@ impl SharedMinigameTypeData {
     pub fn from(
         minigame_type: &MinigameType,
         members: &[u32],
+        member_names: &[String],
+        member_speeders: &[Vec<i32>],
         group: MinigameMatchmakingGroup,
         difficulty: u32,
         start_pos: Option<Pos>,
         bvhs: &HashMap<String, Arc<Bvh>>,
+        speeder_courses: &HashMap<i32, SpeederRaceCourse>,
     ) -> Self {
         // We can't have a game without at least one player
         let player1 = members[0];
@@ -534,6 +559,27 @@ impl SharedMinigameTypeData {
                     start_pos,
                 )),
             },
+            MinigameType::SpeederRace(config) => {
+                let Some(course) = speeder_courses.get(&group.stage_guid).cloned() else {
+                    info!(
+                        "Speeder Bike Racing stage {} has no usable course, so its game is empty",
+                        group.stage_guid
+                    );
+                    return SharedMinigameTypeData::default();
+                };
+                let mut game = SpeederRaceGame::new(
+                    config.clone(),
+                    members,
+                    member_names.to_vec(),
+                    group,
+                    course,
+                    config.track_bvh(bvhs),
+                );
+                game.set_owned_speeders(member_speeders);
+                SharedMinigameTypeData::SpeederRace {
+                    game: Box::new(game),
+                }
+            }
         }
     }
 
@@ -554,6 +600,9 @@ impl SharedMinigameTypeData {
                 game.pause_or_resume(sender, pause, now)
             }
             SharedMinigameTypeData::SaberDuel { game } => game.pause_or_resume(sender, pause, now),
+            SharedMinigameTypeData::SpeederRace { game } => {
+                game.pause_or_resume(sender, pause, now)
+            }
             _ => Ok(Vec::new()),
         }
     }
@@ -564,6 +613,7 @@ impl SharedMinigameTypeData {
             SharedMinigameTypeData::FleetCommander { game } => game.tick(now),
             SharedMinigameTypeData::ForceConnection { game } => game.tick(now),
             SharedMinigameTypeData::SaberDuel { game } => game.tick(now),
+            SharedMinigameTypeData::SpeederRace { game } => game.tick(now, tick_duration),
             _ => Vec::new(),
         }
     }
@@ -587,7 +637,27 @@ impl SharedMinigameTypeData {
             SharedMinigameTypeData::SaberDuel { game } => {
                 game.remove_player(player, minigame_status)
             }
+            SharedMinigameTypeData::SpeederRace { game } => {
+                game.remove_player(player, minigame_status)
+            }
             _ => Ok(MinigameRemovePlayerResult::default()),
+        }
+    }
+
+    pub fn removal_recipients_to_skip(&self, player: u32) -> Vec<u32> {
+        match self {
+            SharedMinigameTypeData::SpeederRace { game } => game.removal_recipients_to_skip(player),
+            _ => Vec::new(),
+        }
+    }
+
+    pub fn restore_removed_player(
+        &mut self,
+        player: u32,
+        character_add_packets: impl FnOnce(Pos) -> Vec<Vec<u8>>,
+    ) {
+        if let SharedMinigameTypeData::SpeederRace { game } = self {
+            game.restore_removed_player(player, character_add_packets);
         }
     }
 
@@ -1087,6 +1157,17 @@ impl MinigameStageGroupChild {
                             "Stage {}'s maximum player count is lower than its minimum player count",
                             stage.guid()
                         )));
+                    }
+
+                    if let MinigameType::SpeederRace(config) = stage.minigame_type() {
+                        config
+                            .check_max_players(stage.max_players())
+                            .map_err(|error| {
+                                ConfigError::ConstraintViolated(format!(
+                                    "Stage {}: {error}",
+                                    stage.guid()
+                                ))
+                            })?;
                     }
 
                     if !stage_guids.insert(stage.guid()) {
@@ -1930,7 +2011,10 @@ fn insert_stage_groups(
     }
 }
 
-pub fn load_all_minigames(config_dir: &Path) -> Result<AllMinigameConfigs, ConfigError> {
+pub fn load_all_minigames(
+    config_dir: &Path,
+    bvhs: &HashMap<String, Arc<Bvh>>,
+) -> Result<(AllMinigameConfigs, HashMap<i32, SpeederRaceCourse>), ConfigError> {
     let mut file = File::open(config_dir.join("minigames.yaml"))?;
     let configs: DeserializableMinigameConfigs = serde_yaml::from_reader(&mut file)?;
 
@@ -1968,7 +2052,19 @@ pub fn load_all_minigames(config_dir: &Path) -> Result<AllMinigameConfigs, Confi
         }
     }
 
-    Ok(configs.into())
+    let minigames = AllMinigameConfigs::from(configs);
+
+    let racing_graphs = load_racing_graphs(config_dir)?;
+    let mut speeder_courses = HashMap::new();
+    for stage in minigames.stage_configs() {
+        if let MinigameType::SpeederRace(config) = stage.stage_config.minigame_type() {
+            let stage_guid = stage.stage_config.guid();
+            let course = config.load_course(stage_guid, &racing_graphs, bvhs)?;
+            speeder_courses.insert(stage_guid, course);
+        }
+    }
+
+    Ok((minigames, speeder_courses))
 }
 
 pub fn process_minigame_packet(
@@ -2014,6 +2110,9 @@ pub fn process_minigame_packet(
                 MinigameOpCode::SaberDuel => process_saber_duel_packet(cursor, sender, game_server),
                 MinigameOpCode::AttackCruiser => {
                     process_attack_cruiser_packet(cursor, sender, game_server)
+                }
+                MinigameOpCode::SpeederRace => {
+                    process_speeder_race_packet(cursor, sender, game_server)
                 }
                 // Ignore this unused packet to reduce log spam
                 MinigameOpCode::LeaveInstance => Ok(Vec::new()),
@@ -2174,6 +2273,7 @@ fn set_initial_minigame_status(
                 score_entries: Vec::new(),
                 total_score: 0,
                 awarded_credits: 0,
+                reward_credits: None,
                 type_data: MinigameTypeData::Empty,
             });
 
@@ -2510,6 +2610,40 @@ pub fn prepare_active_minigame_instance(
         .start_rot()
         .or(zone_template.map(|template| template.default_spawn_rot));
 
+    let member_names: Vec<String> = members
+        .iter()
+        .map(|member| {
+            characters_table_write_handle
+                .get(player_guid(*member))
+                .and_then(|character| match &character.read().stats.character_type {
+                    CharacterType::Player(player) => Some(player.name.to_string()),
+                    _ => None,
+                })
+                .unwrap_or_default()
+        })
+        .collect();
+
+    let speeder_item_guids = match stage_config.stage_config.minigame_type() {
+        MinigameType::SpeederRace(config) => config.speeder_item_guids(),
+        _ => Vec::new(),
+    };
+    let member_speeders: Vec<Vec<i32>> = members
+        .iter()
+        .map(|member| {
+            characters_table_write_handle
+                .get(player_guid(*member))
+                .map(|character| match &character.read().stats.character_type {
+                    CharacterType::Player(player) => speeder_item_guids
+                        .iter()
+                        .copied()
+                        .filter(|&item_guid| player.inventory.owns_item(item_guid))
+                        .collect(),
+                    _ => Vec::new(),
+                })
+                .unwrap_or_default()
+        })
+        .collect();
+
     let shared_data_result = minigame_data_table_write_handle.update_value_indices(
         old_matchmaking_group,
         |possible_minigame_data, _| {
@@ -2527,10 +2661,13 @@ pub fn prepare_active_minigame_instance(
             minigame_data.data = SharedMinigameTypeData::from(
                 stage_config.stage_config.minigame_type(),
                 members,
+                &member_names,
+                &member_speeders,
                 matchmaking_group,
                 stage_config.stage_config.difficulty(),
                 start_pos,
                 game_server.bvhs(),
+                game_server.speeder_courses(),
             );
 
             minigame_data.readiness = MinigameReadiness::InitialPlayersLoading(
@@ -2601,6 +2738,7 @@ pub fn prepare_active_minigame_instance(
                         nearby_players,
                         character.stats.add_packets(
                             false,
+                            None,
                             game_server.mounts(),
                             game_server.items(),
                             game_server.customizations(),
@@ -2778,6 +2916,11 @@ fn handle_request_start_active_minigame(
                         },
                         MinigameType::SaberDuel { .. } => {
                             if let SharedMinigameTypeData::SaberDuel { game } = &shared_minigame_data.data {
+                                packets.append(&mut game.start(sender)?)
+                            }
+                        },
+                        MinigameType::SpeederRace { .. } => {
+                            if let SharedMinigameTypeData::SpeederRace { game } = &shared_minigame_data.data {
                                 packets.append(&mut game.start(sender)?)
                             }
                         },
@@ -3850,6 +3993,20 @@ pub fn award_credits(
         evaluate_score_to_credits_expression(stage_config.score_to_credits_expression(), score)?
             .max(0) as u32;
 
+    Ok(award_fixed_credits(
+        sender,
+        player_credits,
+        game_awarded_credits,
+        awarded_credits,
+    ))
+}
+
+fn award_fixed_credits(
+    sender: u32,
+    player_credits: &mut u32,
+    game_awarded_credits: &mut u32,
+    awarded_credits: u32,
+) -> (Vec<Broadcast>, u32) {
     *game_awarded_credits = game_awarded_credits.saturating_add(awarded_credits);
 
     let new_credits = player_credits.saturating_add(awarded_credits);
@@ -3863,7 +4020,7 @@ pub fn award_credits(
         })],
     )];
 
-    Ok((broadcasts, awarded_credits))
+    (broadcasts, awarded_credits)
 }
 
 enum MinigameRemovalMode {
@@ -3915,16 +4072,28 @@ fn leave_active_minigame_single_player_if_any(
 
             // If we've already awarded credits after a round, don't grant those credits again
             if minigame_status.awarded_credits == 0 {
-                broadcasts.append(
-                    &mut award_credits(
-                        sender,
-                        &mut player.credits,
-                        &mut minigame_status.awarded_credits,
-                        &stage_config.stage_config,
-                        minigame_status.total_score,
-                    )?
-                    .0,
-                );
+                let mut awarded = match minigame_status.reward_credits {
+                    Some(credits) => {
+                        award_fixed_credits(
+                            sender,
+                            &mut player.credits,
+                            &mut minigame_status.awarded_credits,
+                            credits,
+                        )
+                        .0
+                    }
+                    None => {
+                        award_credits(
+                            sender,
+                            &mut player.credits,
+                            &mut minigame_status.awarded_credits,
+                            &stage_config.stage_config,
+                            minigame_status.total_score,
+                        )?
+                        .0
+                    }
+                };
+                broadcasts.append(&mut awarded);
             }
 
             if let Some(win_time) = minigame_status.win_status.0 {
@@ -4085,13 +4254,31 @@ fn leave_active_minigame_single_player_if_any(
                 characters_table_handle,
             );
             player.inventory.clear_temporary_items();
-            let (mut equipment_broadcasts, wield_type) = update_player_equipped_items(sender, &player.inventory, other_players_nearby, game_server);
+            let (mut equipment_broadcasts, wield_type) = update_player_equipped_items(
+                sender,
+                &player.inventory,
+                other_players_nearby,
+                game_server,
+            );
             broadcasts.append(&mut equipment_broadcasts);
 
             broadcasts.push(last_broadcast);
 
             player.minigame_status = None;
             character_write_handle.set_brandished_wield_type(wield_type);
+
+            // Built before leaving the zone, which marks the player as not ready
+            if matches!(removal_mode, MinigameRemovalMode::Teleport(_)) {
+                shared_minigame_data.restore_removed_player(sender, |pos| {
+                    character_write_handle.stats.add_packets(
+                        false,
+                        Some(pos),
+                        game_server.mounts(),
+                        game_server.items(),
+                        game_server.customizations(),
+                    )
+                });
+            }
 
             Ok(Some((broadcasts, characters_to_remove, removal_mode, end_game_for_all)))
         })?;
@@ -4145,6 +4332,7 @@ fn leave_active_minigame_single_player_if_any(
         Some(previous_location.pos),
         Some(previous_location.rot),
         game_server.mounts(),
+        &shared_minigame_data.removal_recipients_to_skip(sender),
     );
     broadcasts.append(&mut teleport_broadcasts?);
 

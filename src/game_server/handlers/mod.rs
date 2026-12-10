@@ -1,3 +1,5 @@
+use std::f32::consts::{PI, TAU};
+
 use chrono::{DateTime, Datelike, Days, FixedOffset, Weekday};
 
 use super::{packets::Pos, Broadcast, GameServer, ProcessPacketError};
@@ -25,6 +27,7 @@ pub mod mount;
 pub mod reference_data;
 pub mod saber_duel;
 pub mod saber_strike;
+pub mod speeder_race;
 pub mod store;
 pub mod test_data;
 pub mod tick;
@@ -37,6 +40,10 @@ pub type WriteLockingBroadcastSupplier = Result<
     Box<dyn FnOnce(&GameServer) -> Result<Vec<Broadcast>, ProcessPacketError>>,
     ProcessPacketError,
 >;
+
+pub fn normalize_angle(angle_radians: f32) -> f32 {
+    (angle_radians + PI).rem_euclid(TAU) - PI
+}
 
 pub fn distance3_pos(pos1: Pos, pos2: Pos) -> f32 {
     distance3(pos1.x, pos1.y, pos1.z, pos2.x, pos2.y, pos2.z)
