@@ -236,8 +236,8 @@ jedi_temple:
           z: 1775.617
           w: 1.0
         choices:
-        - button_key: Droid Programming
-          button_text_id: 3793
+          - button_key: Droid Programming
+            button_text_id: 3793
 
     - button_key: Commander Gree
       npc_key: commander_gree
@@ -256,8 +256,8 @@ jedi_temple:
           z: 1795.25
           w: 1.0
         choices:
-        - button_key: Infiltration
-          button_text_id: 3793
+          - button_key: Infiltration
+            button_text_id: 3793
 
     - button_key: Eeth Koth
       npc_key: eeth_koth
@@ -276,5 +276,5 @@ jedi_temple:
           z: 1775.4371
           w: 1.0
         choices:
-        - button_key: Rocket Rescue
-          button_text_id: 3793
+          - button_key: Rocket Rescue
+            button_text_id: 3793
