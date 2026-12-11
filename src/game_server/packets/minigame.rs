@@ -26,6 +26,7 @@ pub enum MinigameOpCode {
     CreateMinigameStageGroupInstance = 0x33,
     ShowStageInstanceSelect = 0x34,
     TowerDefense = 0x36,
+    SpeederRace = 0x38,
     SaberStrike = 0x39,
     SaberDuel = 0x3a,
     AttackCruiser = 0x3d,

@@ -12,6 +12,904 @@ categories:
     icon_id: 5805
     sort_order: 2
     portal_entries:
+      - guid: 1003
+        name_id: 6368
+        description_id: 6369
+        members_only: false
+        is_flash: false
+        is_active: true
+        param1: 0
+        icon_id: 1250
+        background_icon_id: 0
+        is_popular: true
+        is_game_of_day: false
+        sort_order: 4
+        tutorial_swf: HowtoSpeederbike.swf
+        stage_group:
+          guid: 4
+          name_id: 6368
+          description_id: 6369
+          icon_id: 371
+          stage_icon_id: 371
+          members_only: false
+          stage_select_map_name: speeders
+          stages:
+            - !Stage
+              guid: 101
+              name_id: 7021
+              description_id: 15124
+              stage_icon_id: 230
+              start_screen_icon_id: 1792
+              min_players: 1
+              max_players: 4
+              difficulty: 1
+              start_sound_id: 1507
+              members_only: false
+              require_previous_completed: false
+              link_name: stage
+              short_name: stage01
+              minigame_type:
+                !SpeederRace
+                lap_count: 2
+                racing_graph_name: SR_Coruscant_bbe
+                track_bvh_name: SR_Coruscant_bbe
+                start_pos: {x: 1310.3806, y: 39.9, z: 1517.8722}
+                start_rot: {x: 0.6018, y: 0.0, z: -0.7986}
+                start_grid:
+                  - {x: 0.16, y: 0.0, z: 13.87}
+                  - {x: 9.84, y: 0.0, z: 15.81}
+                  - {x: -1.04, y: 0.0, z: 31.85}
+                  - {x: 9.00, y: 0.0, z: 33.79}
+                  - {x: -2.44, y: 0.0, z: 49.83}
+                  - {x: 8.15, y: 0.0, z: 51.77}
+                  - {x: -3.29, y: 0.0, z: 67.81}
+                  - {x: 7.10, y: 0.0, z: 70.00}
+                gates:
+                  - {start: {x: 1330, z: 1200}, end: {x: 1480, z: 1200}}
+                  - {start: {x: 1250, z: 700}, end: {x: 1440, z: 700}}
+                  - {start: {x: 900, z: 480}, end: {x: 900, z: 670}}
+                  - {start: {x: 700, z: 900}, end: {x: 540, z: 900}}
+                  - {start: {x: 780, z: 1300}, end: {x: 620, z: 1300}}
+                  - {start: {x: 850, z: 1540}, end: {x: 850, z: 1730}}
+                  - {start: {x: 1100, z: 1480}, end: {x: 1100, z: 1620}}
+                  - {start: {x: 1297, z: 1430}, end: {x: 1297, z: 1530}}
+                flyovers:
+                  - {animation_id: 10003, seconds: 3.0}
+                  - {animation_id: 10004, seconds: 3.0}
+                  - {animation_id: 10001, seconds: 3.0}
+                  - {animation_id: 10005, seconds: 3.0}
+                  - {animation_id: 10006, seconds: 3.0}
+                lap_gate_pos: {x: 1335.0, y: 45.1, z: 1480.0}
+                max_race_millis: 600000
+                podium_delay_millis: 1500
+                speeders:
+                  - actor_file: Speeder_barc_bbe.adr
+                    model_key: barc
+                    collision_file: Speeder_barc_bbe.cdt
+                    variants:
+                      - {item_guid: 643, config_id: 1, texture_alias: Default0}
+                      - {item_guid: 644, config_id: 2, texture_alias: Default1}
+                      - {item_guid: 645, config_id: 3, texture_alias: Default2}
+                  - actor_file: Speeder_74Z_bbe.adr
+                    model_key: sevenfourz
+                    collision_file: Speeder_74Z_bbe.cdt
+                    variants:
+                      - {item_guid: 649, config_id: 4, texture_alias: Default0}
+                      - {item_guid: 650, config_id: 5, texture_alias: Default1}
+                      - {item_guid: 651, config_id: 6, texture_alias: Default2}
+                  - actor_file: Speeder_Starhawk_bbe.adr
+                    model_key: starhawk
+                    collision_file: Speeder_Starhawk_bbe.cdt
+                    variants:
+                      - {item_guid: 652, config_id: 7, texture_alias: Default0}
+                      - {item_guid: 653, config_id: 8, texture_alias: Default1}
+                      - {item_guid: 654, config_id: 9, texture_alias: Default2}
+                  - actor_file: Speeder_ZephyrG_bbe.adr
+                    model_key: zephyrg
+                    collision_file: Speeder_ZephyrG_bbe.cdt
+                    variants:
+                      - {item_guid: 646, config_id: 10, texture_alias: Default0}
+                      - {item_guid: 647, config_id: 11, texture_alias: Default1}
+                      - {item_guid: 648, config_id: 12, texture_alias: Default2}
+                npcs:
+                  # Ashak
+                  - name_id: 9723
+                    rider_model_id: 221
+                    speeder_item_guid: 654
+                    pace: 0.941
+                    forks:
+                      - {from: 27, to: 205}
+                      - {from: 28, to: 136}
+                      - {from: 41, to: 42}
+                      - {from: 10, to: 24}
+                      - {from: 24, to: 76}
+                      - {from: 57, to: 96}
+                      - {from: 101, to: 98, laps: [1]}
+                      - {from: 101, to: 117, laps: [2]}
+                  # Landon
+                  - name_id: 9730
+                    rider_model_id: 81
+                    speeder_item_guid: 650
+                    pace: 0.954
+                    forks:
+                      - {from: 10, to: 24}
+                      - {from: 24, to: 132}
+                      - {from: 27, to: 205}
+                      - {from: 28, to: 207}
+                      - {from: 41, to: 42}
+                      - {from: 57, to: 96}
+                      - {from: 101, to: 117}
+                      - {from: 21, to: 22}
+                  # Gunn
+                  - name_id: 9733
+                    rider_model_id: 412
+                    speeder_item_guid: 645
+                    pace: 0.911
+                    forks: &npc_forks
+                      - {from: 10, to: 24, weight: 3}
+                      - {from: 10, to: 11, weight: 1}
+                      - {from: 24, to: 76, weight: 3}
+                      - {from: 24, to: 77, weight: 1, detour_millis: 1000}
+                      - {from: 27, to: 205, weight: 3}
+                      - {from: 27, to: 202, weight: 1, detour_millis: 800}
+                      - {from: 28, to: 136}
+                      - {from: 41, to: 42, weight: 4}
+                      - {from: 41, to: 47, weight: 1, detour_millis: 1500}
+                      - {from: 57, to: 96, weight: 3}
+                      - {from: 57, to: 223, weight: 1, detour_millis: 800}
+                      - {from: 101, to: 98}
+                      - {from: 21, to: 22, weight: 3}
+                      - {from: 21, to: 85, weight: 1}
+                      - {from: 100, to: 116}
+                      - {from: 14, to: 138, weight: 3}
+                      - {from: 14, to: 143, weight: 1, detour_millis: 700}
+                      - {from: 120, to: 121, weight: 3}
+                      - {from: 120, to: 29, weight: 1, detour_millis: 200}
+                    fork_group: 1
+                  # Zarren
+                  - name_id: 9726
+                    rider_model_id: 225
+                    speeder_item_guid: 647
+                    pace: 0.909
+                    forks: *npc_forks
+                    fork_group: 1
+                  # Dia
+                  - name_id: 9736
+                    rider_model_id: 413
+                    speeder_item_guid: 649
+                    pace: 0.888
+                    forks: *npc_forks
+                    fork_group: 2
+                  # Deran
+                  - name_id: 9721
+                    rider_model_id: 222
+                    speeder_item_guid: 643
+                    pace: 0.890
+                    forks: *npc_forks
+                    fork_group: 2
+                  # Requel
+                  - name_id: 9731
+                    rider_model_id: 219
+                    speeder_item_guid: 654
+                    pace: 0.878
+                    forks: *npc_forks
+                npc_driver:
+                  rider_model_id: 81
+                  rest_height: 1.9
+                  standing_rest_height: 1.84
+                  max_lateral_acceleration: 50.0
+                  max_speed: 1000.0
+                  max_angular_speed: !Radians 100.0
+                  ground_probe_up: 1.0
+                  ground_probe_depth: 60.0
+                  route:
+                    edge_curve_step: 0.5
+                    edge_min_curve_steps: 8
+                    edge_max_curve_steps: 100000
+                    edge_sample_spacing: 3.0
+                    curvature_smoothing_passes: 1
+                    curvature_smoothing_side_weight: 0.25
+                    max_edges: 1000
+                    ahead: 400.0
+                    behind: 30.0
+                    speed_limit_step: 3.0
+                  pad_seek_millis: 2000
+                  detour_make_up_speed: 0.05
+                  speed_epsilon: 0.1
+                  airborne_clearance: 0.5
+                  height_smoothing_millis: 100
+                  follow_slope: 0.25
+                  finish_deceleration: 10.0
+                  pitch_smoothing_millis: 200
+                  min_clearance_fraction: 0.5
+                  lane_change_speed: 6.0
+                  lane_acceleration: 6.0
+                  max_lane_slope: 0.25
+                  climb_slope: 2.0
+                  min_climb_speed: 5.0
+                  full_rest_height_speed: 20.0
+                  pad_min_ahead: 10.0
+                  pad_margin: 2.3
+                  pad_max_lane_shift: 2.0
+                  max_inside_fraction: 0.5
+                  lane_blend_distance: 200.0
+                  lookahead_millis: 500
+                  min_lookahead: 8.0
+                  free_body_min_travel_speed: 1.0
+                  free_body_max_lead: !Degrees 90
+                  free_body_key_press_angle: !Degrees 2
+                  free_body_exit_offset: 2.0
+                  free_body_exit_yaw: !Radians 0.1
+                  free_body_exit_slip: 1.0
+                  free_body_exit_angular_speed: !Radians 0.2
+                  free_body_reset_drop: 5.0
+                  free_body_road_max_height_difference: 1.0
+                  free_body_search_behind: 2.0
+                  free_body_search_ahead: 2.0
+                  pad_max_height_difference: 3.0
+                  wall_max_normal_y: 0.5
+                  speed_limit_look_millis: 1500
+                  speed_limit_min_look_ahead: 60.0
+                  follow_distance: 100.0
+                  follow_lateral_range: 10.0
+                  follow_gap: 10.0
+                  follow_gap_gain: 1.0
+                  follow_pace_tolerance: 0.01
+                  follow_release_distance: 800.0
+                  follow_min_speed: 30.0
+                  ride_alongside_range: 15.0
+                  ride_alongside_release_range: 20.0
+                  ride_alongside_overspeed: 0.1
+                  ride_alongside_margin: 1.0
+                  ride_alongside_lead: 2.0
+                  avoid_along_margin: 15.0
+                  avoid_side_margin: 1.0
+                hits:
+                  hull_width: 1.77
+                  hull_len: 4.64
+                  hull_height: 1.45
+                  hull_center_offset: 0.39
+                  max_hit_gap: 2.0
+                  rider_reset_millis: 1467
+                  rider_reset_speed_change: 2.0
+                wrong_way:
+                  min_speed: 3.0
+                  set_millis: 250
+                rules:
+                  score_time_ceiling_millis: 600000
+                  winning_places: 3
+                  place_credits: [200, 175, 150]
+                  boost_check:
+                    speed_tolerance: 1.1
+                    window_slack_millis: 500
+                  reset:
+                    stuck_millis: 5000
+                    stuck_speed: 1.0
+                    fall_millis: 2000
+                    fall_depth: 30.0
+                    flipped_millis: 3000
+                    cooldown_millis: 10000
+                    back_distance: 20.0
+                    check_interval_millis: 250
+                    grace_millis: 500
+                  npc_catch_up_factor: 2
+                  max_players: 4
+                  start_grid_columns: 2
+                  boost_pad_type: 1
+                  slowdown_pad_type: 3
+                  boost_pad_group_base: 900
+                  slowdown_pad_group_base: 1000
+                  max_chain_step: 4
+                  pad_actor_name: boost_pad_bbe.adr
+                  pad_radius: 3.5
+                  rider_reset_animation_id: 10001
+                drive:
+                  top_speed_mph: 120
+                  speedometer_plain_cap_fill: 0.89
+                  hard_hit_shake: 1.95
+                  boost_caps:
+                    mph: 135
+                  vertical_speed_cap_mph: 150
+                  brake_impulse_friction_fraction: 1.0
+                  steer_push_full_per_mass: 30.0
+                  impact_tier_soft_per_mass: 12.5
+                  impact_tier_side_per_mass: 25.0
+                  impact_tier_hard_per_mass: 50.0
+                  gears:
+                    - {shift_mph: 90, drive_acceleration: 25, brake_deceleration: 37.5}
+                    - {shift_mph: 160, drive_acceleration: 10, brake_deceleration: 37.5}
+                    - {shift_mph: 160, drive_acceleration: 10, brake_deceleration: 37.5}
+                    - {shift_mph: 160, drive_acceleration: 10, brake_deceleration: 37.5}
+                    - {shift_mph: 160, drive_acceleration: 10, brake_deceleration: 37.5}
+                    - {shift_mph: 160, drive_acceleration: 10, brake_deceleration: 37.5}
+                  boost_presets:
+                    - pad_type: 1
+                      chain_step: 1
+                      duration_seconds: 2.5
+                      acceleration: 6.5
+                      transition_seconds: 0.5
+                    - pad_type: 1
+                      chain_step: 2
+                      duration_seconds: 2.5
+                      acceleration: 8
+                      transition_seconds: 0.5
+                    - pad_type: 1
+                      chain_step: 3
+                      duration_seconds: 2.5
+                      acceleration: 9.5
+                      transition_seconds: 0.5
+                    - pad_type: 1
+                      chain_step: 4
+                      duration_seconds: 1.5
+                      acceleration: 11
+                      speed_cap_mph: 150
+                      transition_seconds: 0.5
+                      super_boost: true
+                    - pad_type: 3
+                      chain_step: 0
+                      last_chain_step: 4
+                      duration_seconds: 1.0
+                      acceleration: 0
+                      speed_cap_mph: 110
+                      transition_seconds: 0.1
+                      override_speed_cap: true
+                speeder:
+                  vehicle_type: BARC
+                  texture_alias: Default0
+                  actor_file: Speeder_barc_bbe.adr
+                  model_key: barc
+                  physics:
+                    collision_file: Speeder_barc_bbe.cdt
+                    mass: 80.0
+                    center_of_mass: {x: 0.0, y: 0.0, z: 0.0}
+                    steering_scale: 1.0
+                    suspension_anchors:
+                      - {x: -0.85, y: 0.3, z: 1.8}
+                      - {x: 0.85, y: 0.3, z: 1.8}
+                      - {x: -0.85, y: 0.3, z: -1.8}
+                      - {x: 0.85, y: 0.3, z: -1.8}
+                      - {x: 0.0, y: 0.3, z: 0.0}
+                    suspension_stiffness: 20.0
+                    suspension_relaxation_damping: 4.6
+                    suspension_compression_damping: 0.5
+                    corner_rest_len: 2.0
+                    wheel_travel_cm: 200.0
+                    front_wheel_radius: 0.45
+                    rear_wheel_radius: 0.45
+                    yaw_rate_grounded: !Degrees 67.5
+                    yaw_rate_airborne: !Degrees 135
+                    extra_yaw_gain: 0.0
+                    extra_yaw_lower_speed_kmh: 0.0
+                    gravity: 25.0
+                    airborne_righting_strength: 31.4159
+                    throttle_ramp_rate: 2.0
+                    brake_ramp_rate: 10.0
+                    steering_ramp_rate: 2.0
+                    center_forward_friction: 1.2
+                    center_forward_friction_sliding: 0.3
+                    center_side_friction: 0.3
+                    center_side_friction_sliding: 1.2
+                    airborne_boost_gravity_throttle: 2.0
+                    airborne_boost_gravity_brake: 0.5
+                    ccd_motion_threshold: 1.5
+                    ccd_sphere_radius: 0.65
+                    speeder_bump_direction_away: false
+                  camera:
+                    collision_radius: 0.5
+                    min_distance: 1.5
+                    push_out_rate: 0.3
+                    lean_yaw_scale: 0.25
+                    lean_yaw_rate: 0.25
+                    speed_smoothing_rate: 0.3
+                    speed_low: 0
+                    speed_mid: 40
+                    speed_high: 60
+                    look_ahead_low: 9.0
+                    look_ahead_mid: 9.0
+                    look_ahead_high: 11.0
+                    distance_behind_low: 4.85
+                    distance_behind_mid: 4.85
+                    distance_behind_high: 4.85
+                    eye_height_low: 2.25
+                    eye_height_mid: 2.25
+                    eye_height_high: 2.25
+                    distance_rate_high: 0.3
+                    distance_rate_boost: 0.3
+                    distance_rate_low: 0.3
+                    distance_rate_mid: 0.3
+                    swing_rate_high: 0.15
+                    swing_rate_low: 0.15
+                    swing_rate_mid: 0.15
+                    swing_rate_airborne: 0.05
+                    eye_rise_rate_high: 0.3
+                    eye_rise_rate_low: 0.3
+                    eye_rise_rate_mid: 0.3
+                    eye_lower_rate_high: 0.2
+                    eye_lower_rate_low: 0.2
+                    eye_lower_rate_mid: 0.2
+                    look_blend_airborne: 0.3
+                    look_recover_grounded: 0.1
+                    look_fall_airborne_per_frame: 0.05
+                    upright_penalty_weight: 0
+                    reverse_scale_target: 0
+                    reverse_scale_rate: 0.02
+                    reverse_scale_return_rate: 0.02
+                    boost_shake: 0.05
+                    super_boost_shake: 0.1
+                    eye_shake_fraction: 0.5
+                    shake_decay: 0.1
+                    roll_penalty: 0
+                    impact_decay_rate: 0.3
+                    wall_slide_fraction: 0
+                    pitch_follow: 0.3
+                    look_smoothing_samples: 8
+                    fov: !Degrees 50.53
+                    fov_boost_default: !Degrees 58.72
+                    fov_boost_default_rate: 0.15
+                    fov_rate: 0.02
+                    fov_super_boost: !Degrees 82.89
+                    fov_super_boost_rate: 0.15
+                    fov_slowdown_pad: !Degrees 39.43
+                    fov_slowdown_pad_rate: 0.15
+                  audio:
+                    engine_loop: MG_SB_VEH_Barc_Engine_LP
+                    boost_on_1: MG_SB_VEH_Barc_Boost_On
+                    boost_on_2: MG_SB_VEH_Barc_Boost_On_02
+                    boost_on_3: MG_SB_VEH_Barc_Boost_On_03
+                    boost_on_4: MG_SB_VEH_Barc_Boost_On_04
+                    boost_off_1: MG_SB_VEH_Barc_Boost_Off
+                    boost_off_2: MG_SB_VEH_Barc_Boost_Off_02
+                    boost_off_3: MG_SB_VEH_Barc_Boost_Off_03
+                    boost_off_4: MG_SB_VEH_Barc_Boost_Off_04
+                    low_pitch_top_speed_share: 0.0
+                    normal_pitch_top_speed_share: 0.75
+                    high_pitch_top_speed_share: 1.375
+                    low_pitch_below_normal: 0.6
+                    high_pitch_above_normal: 0.5
+                    pitch_wobble_amplitude: 0.02
+                    pitch_wobble_min_period_millis: 500.0
+                    pitch_wobble_max_period_millis: 1500.0
+                  tail:
+                    visual_smoothing_rate: 10.0
+                    hover_smoothing_rate: 10.0
+                    driving_effect: 1205
+                    boost_activation_effects:
+                      - {chain_step: 1, effect_id: 1237}
+                      - {chain_step: 2, effect_id: 1749}
+                      - {chain_step: 3, effect_id: 1750}
+                      - {chain_step: 4, effect_id: 1751}
+                    ground_effect_fast_default: 1292
+                    ground_effect_fast_snow: 1293
+                    ground_effect_fast_energy: 1446
+                    ground_effect_fast_industrial: 1453
+                    collision_effect_default: 1233
+                    collision_effect_snow: 1306
+                    collision_effect_energy: 1233
+                    collision_effect_industrial: 1233
+                    boost_activation_slowdown_pad_effect: 1889
+                config:
+                  podium_placement_offsets:
+                    - {x: 0.0, y: 0.0, z: 0.0}
+                    - {x: -1.5, y: 0.0, z: -2.5}
+                    - {x: 1.5, y: 0.0, z: 0.0}
+                  podium_camera_animation_id: 10002
+                  podium_facing_axis: {x: -0.906, y: 0.0, z: 0.423}
+                  map_id: 1
+                  podium_pos: {x: 1264.0, y: 36.4, z: 1482.0}
+                  flyover_camera_pos: {x: 1000.0, y: 10.0, z: 1000.0}
+                  first_place_sound: MX_STNG_MG_SB_Race_Won
+                  other_place_sound: MX_STNG_MG_SB_Race_Lost
+                  race_sound: MX_MG_SB_Coruscant_01A
+                  force_triggers:
+                    - name: transport_wash
+                      center: {x: 1200.0, y: 41.0, z: 469.0}
+                      radius: 100.0
+                      mode: AwayFromCenter
+                      magnitude_per_mass: 20.0
+                      direction: {x: 0.0, y: 1.0, z: 0.0}
+                      enabled: true
+                  script_effects:
+                    - name: transport_wash_burst_first
+                      pos: {x: 1190.0, y: 40.5, z: 485.0}
+                      facing_axis: {x: -1.0, y: 0.0, z: 0.0}
+                      up_axis: {x: 0.0, y: 1.0, z: 0.0}
+                      effect_id: 1204
+                      target_actor_name: ""
+                      attach_bone_name: ""
+                      start_playing: false
+                    - name: transport_wash_burst_middle
+                      pos: {x: 1190.0, y: 40.5, z: 495.0}
+                      facing_axis: {x: -1.0, y: 0.0, z: 0.0}
+                      up_axis: {x: 0.0, y: 1.0, z: 0.0}
+                      effect_id: 1204
+                      target_actor_name: ""
+                      attach_bone_name: ""
+                      start_playing: false
+                    - name: transport_wash_burst
+                      pos: {x: 1190.0, y: 40.5, z: 505.0}
+                      facing_axis: {x: -1.0, y: 0.0, z: 0.0}
+                      up_axis: {x: 0.0, y: 1.0, z: 0.0}
+                      effect_id: 1204
+                      target_actor_name: ""
+                      attach_bone_name: ""
+                      start_playing: false
+                    - name: transport_wash_burst_loader
+                      pos: {x: 1190.0, y: -200.0, z: 505.0}
+                      facing_axis: {x: -1.0, y: 0.0, z: 0.0}
+                      up_axis: {x: 0.0, y: 1.0, z: 0.0}
+                      effect_id: 1204
+                      target_actor_name: ""
+                      attach_bone_name: ""
+                      start_playing: false
+                  script_actors:
+                    - name: transport02
+                      spawn_asset: Coruscant_Transport02_bbe.adr
+                      spawn_pos: {x: 1000.0, y: 10.0, z: 1000.0}
+                      facing_axis: {x: -1.0, y: 0.0, z: 0.0}
+                      up_axis: {x: 0.0, y: 1.0, z: 0.0}
+                      initially_visible: false
+                      physics_contact_response: false
+                  countdown_script_name: transport_dock
+                  scripts:
+                    - name: transport_dock
+                      steps:
+                        - step_type: PlayAnimation
+                          fire_seconds: 24.0
+                          duration_seconds: 41.0
+                          target_name: transport02
+                          pos: {x: 0.0, y: 0.0, z: 0.0}
+                          enabled: true
+                          animation_id: 3001
+                          radius: 0.0
+                          shake_amplitude: 0.0
+                          shake_amplitude_boosting: 0.0
+                        - step_type: SetActorVisible
+                          fire_seconds: 24.5
+                          duration_seconds: 0.0
+                          target_name: transport02
+                          pos: {x: 0.0, y: 0.0, z: 0.0}
+                          enabled: true
+                          animation_id: 0
+                          radius: 0.0
+                          shake_amplitude: 0.0
+                          shake_amplitude_boosting: 0.0
+                        - step_type: SetActorVisible
+                          fire_seconds: 65.0
+                          duration_seconds: 0.0
+                          target_name: transport02
+                          pos: {x: 0.0, y: 0.0, z: 0.0}
+                          enabled: false
+                          animation_id: 0
+                          radius: 0.0
+                          shake_amplitude: 0.0
+                          shake_amplitude_boosting: 0.0
+                        - step_type: SetEffectPlaying
+                          fire_seconds: 21.0
+                          duration_seconds: 0.0
+                          target_name: transport_wash_burst_loader
+                          pos: {x: 0.0, y: 0.0, z: 0.0}
+                          enabled: true
+                          animation_id: 0
+                          radius: 0.0
+                          shake_amplitude: 0.0
+                          shake_amplitude_boosting: 0.0
+                        - step_type: SetEffectPlaying
+                          fire_seconds: 25.5
+                          duration_seconds: 0.0
+                          target_name: transport_wash_burst_first
+                          pos: {x: 0.0, y: 0.0, z: 0.0}
+                          enabled: true
+                          animation_id: 0
+                          radius: 0.0
+                          shake_amplitude: 0.0
+                          shake_amplitude_boosting: 0.0
+                        - step_type: SetEffectPlaying
+                          fire_seconds: 26.0
+                          duration_seconds: 0.0
+                          target_name: transport_wash_burst_middle
+                          pos: {x: 0.0, y: 0.0, z: 0.0}
+                          enabled: true
+                          animation_id: 0
+                          radius: 0.0
+                          shake_amplitude: 0.0
+                          shake_amplitude_boosting: 0.0
+                        - step_type: SetEffectPlaying
+                          fire_seconds: 26.5
+                          duration_seconds: 0.0
+                          target_name: transport_wash_burst
+                          pos: {x: 0.0, y: 0.0, z: 0.0}
+                          enabled: true
+                          animation_id: 0
+                          radius: 0.0
+                          shake_amplitude: 0.0
+                          shake_amplitude_boosting: 0.0
+                        - step_type: SetForceTriggerEnabled
+                          fire_seconds: 29.0
+                          duration_seconds: 0.0
+                          target_name: transport_wash
+                          pos: {x: 0.0, y: 0.0, z: 0.0}
+                          enabled: false
+                          animation_id: 0
+                          radius: 0.0
+                          shake_amplitude: 0.0
+                          shake_amplitude_boosting: 0.0
+                  boost_pads:
+                    - name: pad_0
+                      pos: {x: 1312.5, y: 39.5, z: 1499.0}
+                    - name: pad_1
+                      pos: {x: 1325.5, y: 39.5, z: 1498.0}
+                    - name: pad_2
+                      pos: {x: 1339.5, y: 39.5, z: 1497.5}
+                    - name: pad_3
+                      pos: {x: 1352.0, y: 39.5, z: 1497.0}
+                    - name: pad_4
+                      pos: {x: 1422.0, y: 34.5, z: 1267.0}
+                    - name: pad_5
+                      pos: {x: 1434.5, y: 34.5, z: 1282.0}
+                      slows_down: true
+                    - name: pad_6
+                      pos: {x: 1398.0, y: 34.5, z: 1171.5}
+                    - name: pad_7
+                      pos: {x: 1426.0, y: 35.3, z: 1167.0}
+                    - name: pad_8
+                      pos: {x: 1413.0, y: 34.5, z: 1108.5}
+                    - name: pad_9
+                      pos: {x: 1426.5, y: 35.3, z: 1103.5}
+                      slows_down: true
+                    - name: pad_10
+                      pos: {x: 1415.5, y: 36.0, z: 994.0}
+                    - name: pad_11
+                      pos: {x: 1366.0, y: 34.5, z: 972.0}
+                    - name: pad_12
+                      pos: {x: 1380.0, y: 34.5, z: 955.5}
+                      slows_down: true
+                    - name: pad_13
+                      pos: {x: 1382.0, y: 34.0, z: 941.5}
+                    - name: pad_14
+                      pos: {x: 1405.5, y: 34.75, z: 917.5}
+                    - name: pad_15
+                      pos: {x: 1408.0, y: 35.25, z: 843.5}
+                      slows_down: true
+                    - name: pad_16
+                      pos: {x: 1428.5, y: 36.15, z: 781.0}
+                      slows_down: true
+                    - name: pad_17
+                      pos: {x: 1420.0, y: 35.25, z: 748.5}
+                      slows_down: true
+                    - name: pad_18
+                      pos: {x: 1407.0, y: 34.6, z: 702.0}
+                    - name: pad_19
+                      pos: {x: 1326.0, y: 34.5, z: 610.5}
+                    - name: pad_20
+                      pos: {x: 1317.0, y: 34.5, z: 616.0}
+                      slows_down: true
+                    - name: pad_21
+                      pos: {x: 1329.0, y: 34.5, z: 600.5}
+                      slows_down: true
+                    - name: pad_22
+                      pos: {x: 1282.0, y: 34.5, z: 591.0}
+                    - name: pad_23
+                      pos: {x: 1220.5, y: 41.0, z: 567.0}
+                    - name: pad_24
+                      pos: {x: 1220.0, y: 41.0, z: 553.5}
+                      slows_down: true
+                    - name: pad_25
+                      pos: {x: 1222.0, y: 41.0, z: 537.5}
+                    - name: pad_26
+                      pos: {x: 1189.0, y: 40.5, z: 534.5}
+                    - name: pad_27
+                      pos: {x: 1191.0, y: 40.5, z: 566.777}
+                    - name: pad_28
+                      pos: {x: 1077.0, y: 36.25, z: 578.4}
+                      slows_down: true
+                    - name: pad_29
+                      pos: {x: 957.0, y: 34.5, z: 591.0}
+                      slows_down: true
+                    - name: pad_30
+                      pos: {x: 911.0, y: 34.7, z: 578.0}
+                    - name: pad_31
+                      pos: {x: 892.0, y: 34.7, z: 567.25}
+                      slows_down: true
+                    - name: pad_32
+                      pos: {x: 848.0, y: 34.6, z: 598.0}
+                    - name: pad_33
+                      pos: {x: 779.0, y: 34.6, z: 618.5}
+                      slows_down: true
+                    - name: pad_34
+                      pos: {x: 752.86, y: 31.8, z: 653.25}
+                      slows_down: true
+                      up: {x: -0.1736, y: 0.9848, z: 0.0}
+                    - name: pad_35
+                      pos: {x: 673.0, y: 21.4, z: 654.1}
+                    - name: pad_36
+                      pos: {x: 669.0, y: 21.4, z: 630.8}
+                    - name: pad_37
+                      pos: {x: 590.0, y: 21.4, z: 648.0}
+                    - name: pad_38
+                      pos: {x: 518.5, y: 28.8, z: 708.5}
+                      slows_down: true
+                      up: {x: 0.0, y: 0.9962, z: -0.0872}
+                    - name: pad_39
+                      pos: {x: 559.0, y: 28.0, z: 700.5}
+                      slows_down: true
+                      up: {x: 0.0, y: 0.9962, z: -0.0872}
+                    - name: pad_40
+                      pos: {x: 536.0, y: 33.0, z: 755.5}
+                      slows_down: true
+                      up: {x: 0.0, y: 0.9962, z: -0.0872}
+                    - name: pad_41
+                      pos: {x: 603.0, y: 34.5, z: 917.0}
+                    - name: pad_42
+                      pos: {x: 590.5, y: 34.5, z: 927.0}
+                    - name: pad_43
+                      pos: {x: 580.5, y: 34.5, z: 941.0}
+                    - name: pad_44
+                      pos: {x: 650.0, y: 34.5, z: 982.5}
+                      slows_down: true
+                    - name: pad_45
+                      pos: {x: 642.0, y: 34.5, z: 997.5}
+                      slows_down: true
+                    - name: pad_46
+                      pos: {x: 755.25, y: 34.6, z: 1044.75}
+                    - name: pad_47
+                      pos: {x: 738.75, y: 34.6, z: 1047.0}
+                    - name: pad_48
+                      pos: {x: 735.5, y: 34.6, z: 1082.5}
+                      slows_down: true
+                    - name: pad_49
+                      pos: {x: 727.5, y: 34.6, z: 1130.0}
+                    - name: pad_50
+                      pos: {x: 703.5, y: 33.5, z: 1244.0}
+                      slows_down: true
+                    - name: pad_51
+                      pos: {x: 722.5, y: 33.5, z: 1249.0}
+                      slows_down: true
+                    - name: pad_52
+                      pos: {x: 678.5, y: 30.25, z: 1245.4}
+                      up: {x: 0.0, y: 0.9998, z: 0.0175}
+                    - name: pad_53
+                      pos: {x: 685.0, y: 28.1, z: 1310.0}
+                      slows_down: true
+                      up: {x: 0.0, y: 0.9998, z: 0.0175}
+                    - name: pad_54
+                      pos: {x: 670.5, y: 29.0, z: 1307.25}
+                      slows_down: true
+                      up: {x: 0.0, y: 0.9998, z: 0.0175}
+                    - name: pad_55
+                      pos: {x: 671.5, y: 28.0, z: 1347.0}
+                      up: {x: 0.0, y: 0.9998, z: 0.0175}
+                    - name: pad_56
+                      pos: {x: 691.5, y: 26.5, z: 1439.5}
+                    - name: pad_57
+                      pos: {x: 706.0, y: 26.75, z: 1445.0}
+                      slows_down: true
+                    - name: pad_58
+                      pos: {x: 712.0, y: 26.75, z: 1431.5}
+                    - name: pad_59
+                      pos: {x: 722.0, y: 26.9, z: 1420.5}
+                      slows_down: true
+                    - name: pad_60
+                      pos: {x: 753.0, y: 27.0, z: 1478.5}
+                    - name: pad_61
+                      pos: {x: 766.5, y: 27.5, z: 1551.0}
+                      slows_down: true
+                    - name: pad_62
+                      pos: {x: 756.5, y: 27.5, z: 1560.5}
+                    - name: pad_63
+                      pos: {x: 817.5, y: 27.5, z: 1627.5}
+                      slows_down: true
+                    - name: pad_64
+                      pos: {x: 835.5, y: 27.5, z: 1622.5}
+                    - name: pad_65
+                      pos: {x: 921.5, y: 24.35, z: 1689.5}
+                    - name: pad_66
+                      pos: {x: 918.0, y: 24.0, z: 1677.5}
+                    - name: pad_67
+                      pos: {x: 918.5, y: 24.5, z: 1660.0}
+                    - name: pad_68
+                      pos: {x: 1003.5, y: 34.5, z: 1592.75}
+                      slows_down: true
+                    - name: pad_69
+                      pos: {x: 1013.5, y: 34.5, z: 1593.0}
+                    - name: pad_70
+                      pos: {x: 1024.5, y: 34.0, z: 1595.0}
+                      slows_down: true
+                    - name: pad_71
+                      pos: {x: 1138.75, y: 34.6, z: 1526.5}
+                    - name: pad_72
+                      pos: {x: 1148.0, y: 34.6, z: 1547.5}
+                    - name: pad_73
+                      pos: {x: 1226.25, y: 34.6, z: 1515.75}
+                      slows_down: true
+                    - name: pad_74
+                      pos: {x: 1219.0, y: 34.6, z: 1500.75}
+                      slows_down: true
+                    - name: pad_75
+                      pos: {x: 1214.0, y: 34.6, z: 1489.5}
+                      slows_down: true
+                    - name: pad_76
+                      pos: {x: 760.5, y: 34.5, z: 600.0}
+                      slows_down: true
+                    - name: pad_77
+                      pos: {x: 764.0, y: 34.5, z: 570.0}
+                      slows_down: true
+                    - name: pad_78
+                      pos: {x: 712.5, y: 34.6, z: 574.0}
+                      slows_down: true
+                    - name: pad_79
+                      pos: {x: 658.0, y: 34.5, z: 604.6}
+                    - name: pad_80
+                      pos: {x: 626.25, y: 34.5, z: 700.0}
+                    - name: pad_81
+                      pos: {x: 597.14, y: 34.5, z: 686.854}
+                    - name: pad_82
+                      pos: {x: 581.5, y: 34.5, z: 771.0}
+                      slows_down: true
+                    - name: pad_83
+                      pos: {x: 593.5, y: 34.5, z: 767.5}
+                    - name: pad_84
+                      pos: {x: 603.0, y: 34.5, z: 777.0}
+                      slows_down: true
+                    - name: pad_85
+                      pos: {x: 714.0, y: 34.3, z: 1335.0}
+                      slows_down: true
+                      up: {x: 0.0, y: 0.999, z: -0.0436}
+                    - name: pad_86
+                      pos: {x: 705.5, y: 37.75, z: 1406.5}
+                      up: {x: 0.0, y: 0.999, z: -0.0436}
+                    - name: pad_87
+                      pos: {x: 718.0, y: 37.9, z: 1409.5}
+                      up: {x: 0.0, y: 0.999, z: -0.0436}
+                    - name: pad_88
+                      pos: {x: 699.75, y: 14.4, z: 1553.5}
+                      slows_down: true
+                    - name: pad_89
+                      pos: {x: 719.25, y: 13.85, z: 1564.5}
+                    - name: pad_90
+                      pos: {x: 733.0, y: 13.9, z: 1567.3}
+                      slows_down: true
+                    - name: pad_91
+                      pos: {x: 711.685, y: 13.8, z: 1601.854}
+                      slows_down: true
+                    - name: pad_92
+                      pos: {x: 729.0, y: 13.5, z: 1597.5}
+                    - name: pad_93
+                      pos: {x: 744.0, y: 14.0, z: 1598.0}
+                      slows_down: true
+                    - name: pad_94
+                      pos: {x: 762.0, y: 13.75, z: 1636.0}
+                    - name: pad_95
+                      pos: {x: 778.5, y: 14.0, z: 1629.5}
+                      slows_down: true
+                    - name: pad_96
+                      pos: {x: 761.0, y: 13.8, z: 1658.0}
+                      slows_down: true
+                    - name: pad_97
+                      pos: {x: 1311.5, y: 34.5, z: 930.5}
+                      slows_down: true
+                    - name: pad_98
+                      pos: {x: 1340.0, y: 34.5, z: 895.0}
+                    - name: pad_99
+                      pos: {x: 1299.0, y: 39.5, z: 782.5}
+                      slows_down: true
+                    - name: pad_100
+                      pos: {x: 1290.5, y: 46.3, z: 740.0}
+                    - name: pad_101
+                      pos: {x: 1386.0, y: 39.4, z: 1138.5}
+                    - name: pad_102
+                      pos: {x: 1369.75, y: 48.3, z: 1082.0}
+                    - name: pad_103
+                      pos: {x: 1289.5, y: 51.2, z: 943.0}
+                    - name: pad_104
+                      pos: {x: 1263.5, y: 34.5, z: 780.0}
+                      slows_down: true
+                    - name: pad_105
+                      pos: {x: 1272.5, y: 34.5, z: 775.5}
+                    - name: pad_106
+                      pos: {x: 1357.0, y: 49.8, z: 1030.0}
+                      slows_down: true
+              zone_template_guid: 223
+              score_to_credits_expression: 0
       - guid: 1005
         name_id: 6393
         description_id: 6394
