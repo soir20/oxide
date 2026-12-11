@@ -386,6 +386,7 @@ impl BaseNpc {
         &self,
         character: &CharacterStats,
         override_is_spawned: bool,
+        pos: Pos,
     ) -> Vec<Vec<u8>> {
         if !character.is_spawned() && !override_is_spawned {
             return Vec::new();
@@ -403,7 +404,7 @@ impl BaseNpc {
                     chat_bubble_color: Character::DEFAULT_CHAT_BUBBLE_COLOR,
                     chat_scale: 1,
                     scale: character.scale,
-                    pos: character.pos,
+                    pos,
                     rot: character.rot,
                     spawn_animation_id: self.spawn_animation_id,
                     attachments: self.attachments.clone(),
@@ -1030,6 +1031,7 @@ impl TickableStep {
                     pos_update = self.reset_for_spawn(character);
                     packets_for_all.extend(character.add_packets(
                         false,
+                        None,
                         mount_configs,
                         item_configs,
                         customizations,
@@ -1043,6 +1045,7 @@ impl TickableStep {
                     pos_update = self.reset_for_spawn(character);
                     packets_for_all.extend(character.add_packets(
                         true, // Override is_spawned
+                        None,
                         mount_configs,
                         item_configs,
                         customizations,
@@ -2048,6 +2051,7 @@ pub struct MinigameStatus {
     pub score_entries: Vec<ScoreEntry>,
     pub total_score: i32,
     pub awarded_credits: u32,
+    pub reward_credits: Option<u32>,
     pub type_data: MinigameTypeData,
 }
 
@@ -2093,6 +2097,7 @@ impl Player {
     pub fn add_packets(
         &self,
         character: &CharacterStats,
+        pos: Pos,
         mount_configs: &BTreeMap<u32, MountConfig>,
         item_configs: &BTreeMap<i32, ItemConfig>,
         customizations: &BTreeMap<i32, Customization>,
@@ -2114,7 +2119,7 @@ impl Player {
                     player_mount_guid,
                     Guid::guid(character),
                     mount_config,
-                    character.pos,
+                    pos,
                     character.rot,
                     false,
                 ));
@@ -2141,7 +2146,7 @@ impl Player {
                 chat_text_color: Character::DEFAULT_CHAT_TEXT_COLOR,
                 chat_bubble_color: Character::DEFAULT_CHAT_BUBBLE_COLOR,
                 chat_scale: 1,
-                pos: character.pos,
+                pos,
                 rot: character.rot,
                 attachments: attachments_from_equipped_items(
                     &self
@@ -2674,22 +2679,24 @@ impl CharacterStats {
     pub fn add_packets(
         &self,
         override_is_spawned: bool,
+        override_pos: Option<Pos>,
         mount_configs: &BTreeMap<u32, MountConfig>,
         item_configs: &BTreeMap<i32, ItemConfig>,
         customizations: &BTreeMap<i32, Customization>,
     ) -> Vec<Vec<u8>> {
+        let pos = override_pos.unwrap_or(self.pos);
         let mut packets = match &self.character_type {
             CharacterType::AmbientNpc(ambient_npc) => {
-                ambient_npc.add_packets(self, override_is_spawned)
+                ambient_npc.add_packets(self, override_is_spawned, pos)
             }
             CharacterType::Player(player) => {
-                player.add_packets(self, mount_configs, item_configs, customizations)
+                player.add_packets(self, pos, mount_configs, item_configs, customizations)
             }
             CharacterType::Fixture(house_guid, fixture) => fixture_packets(
                 *house_guid,
                 Guid::guid(self),
                 fixture,
-                self.pos,
+                pos,
                 self.rot,
                 self.scale,
             ),
