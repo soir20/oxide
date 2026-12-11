@@ -1,11 +1,23 @@
 ---
 members_only:
   dialog_choices:
+    #
+    # General Dialog Options
+    #
+    - button_key: Exit
+      close_dialog: true
+
+    #
+    # Minigames
+    #
     - button_key: Crystal Attunement
       script: !OpenMinigameStageGroup
         stage_group_id: 16000
       close_dialog: true
 
+    #
+    # Lightsaber Construction Chamber
+    #
     - button_key: Ki-Adi-Mundi
       npc_key: ki-adi-mundi
       new_dialog:
@@ -25,3 +37,48 @@ members_only:
         choices:
           - button_key: Crystal Attunement
             button_text_id: 44184
+
+    #
+    # Officers Club
+    #
+    - button_key: Yoda
+      npc_key: yoda
+      new_dialog:
+        dialog_message_id: 17238
+        speaker_animation_id: 2202
+        zoom: 35
+        # UnityEditor.TransformWorldPlacementJSON:{"position":{"x":777.0480346679688,"y":10.924467086791993,"z":-683.1796264648438},"rotation":{"x":0.013202649541199208,"y":0.3925178647041321,"z":-0.007275862619280815,"w":0.9196208119392395},"scale":{"x":1.0,"y":1.0,"z":1.0}}
+        # UnityEditor.TransformWorldPlacementJSON:{"position":{"x":777.0570068359375,"y":10.92442798614502,"z":-683.18896484375},"rotation":{"x":0.013202649541199208,"y":0.3925178647041321,"z":-0.007275862619280815,"w":0.9196208119392395},"scale":{"x":1.0,"y":1.0,"z":1.0}}
+        # UnityEditor.TransformWorldPlacementJSON:{"position":{"x":777.15478515625,"y":10.950308799743653,"z":-682.9364013671875},"rotation":{"x":0.006635650061070919,"y":0.3168606758117676,"z":-0.0038055209442973139,"w":0.9484412670135498},"scale":{"x":1.0,"y":1.0,"z":1.0}}
+        camera_placement:
+          x: 777.054
+          y: 10.915
+          z: 683.18
+          w: 1
+        # 780.8709, 10.0301895, 679.6227
+        look_at:
+          x: 781.1755
+          y: 10.1399
+          z: 678.891
+          w: 1
+        choices:
+          - button_key: Exit
+            button_text_id: 19147
+
+    - button_key: Camera Angle
+      npc_key: camera_angle_npc
+      new_dialog:
+        zoom: 39.5
+        # UnityEditor.TransformWorldPlacementJSON:{"position":{"x":776.41748046875,"y":14.07257080078125,"z":-677.2288208007813},"rotation":{"x":0.09373640269041062,"y":-0.2237330824136734,"z":0.020083196461200715,"w":0.9699245691299439},"scale":{"x":1.0,"y":1.0,"z":1.0}}
+        # UnityEditor.TransformWorldPlacementJSON:{"position":{"x":776.7943725585938,"y":14.032682418823243,"z":-677.8851318359375},"rotation":{"x":0.08982832729816437,"y":-0.19900760054588319,"z":0.01679043471813202,"w":0.9757278561592102},"scale":{"x":1.0,"y":1.0,"z":1.0}}
+        # UnityEditor.TransformWorldPlacementJSON:{"position":{"x":776.4996337890625,"y":14.134699821472168,"z":-677.4739990234375},"rotation":{"x":0.10578855872154236,"y":-0.20454281568527223,"z":0.020725561305880548,"w":0.9729036688804627},"scale":{"x":1.0,"y":1.0,"z":1.0}}
+        camera_placement:
+          x: 776.5
+          y: 14.149
+          z: 677.5
+          w: 1
+        look_at:
+          x: 773.5
+          y: 12.99
+          z: 670.75
+          w: 1

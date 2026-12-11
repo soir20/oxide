@@ -155,9 +155,14 @@ members_only:
         z: -1
         w: 0
       stand_animation_id: 2530
+
     #
     # Members
     #
+    #
+    # Source Videos
+    # Use for initial setup, but is not an actual screen recording:
+    # https://youtu.be/HVihVQEis2w?si=VaOOe_OCg5sE5Knu
     max_rebo:
       model_id: 1014
       name_id: 4782
@@ -195,6 +200,44 @@ members_only:
       one_shot_interaction:
         one_shot_animation_id: 3113
         duration_millis: 10000
+    # https://youtu.be/Ckt3tI3BPDo?si=CzNGtqdAxwvSK038
+    # This video confirms the cursor: https://youtu.be/HVihVQEis2w?si=HPHGOM2nn8-49I5J
+    # Rankara video: https://youtu.be/nCZD96qo9II?si=h2T9_fTXO49Rs1cb
+    # Adjust slightly and fix camera pointing to for dialog
+    yoda:
+      key: yoda
+      model_id: 1017
+      name_id: 17237
+      scale: 1.2
+      # Position: 778.4486, 10.032044, 681.06036
+      # Rotation: -0.5534754 0 0.83286554
+      # Position: 778.3888, 10.032458, 681.29865
+      # Rotation: -0.57523847 0 0.8179858
+      # Position: 778.1193, 10.032407, 681.29626
+      # Rotation: -0.6798589 0 0.733343
+      # Position: 778.5714, 10.032034, 681.04266
+      # Rotation: -0.61038345 0 0.7921061
+      # Position: 778.4552, 10.032324, 681.2163
+      # Rotation: -0.7081253 0 0.7060868
+      pos:
+        x: 778.449
+        y: 10.032044
+        z: 681.28
+        w: 1
+      # To rotate counter clockwise
+      # x Increase (decrease in negatives), Z Increase
+      # Originally x: -0.75 and z: 0.75 which was really close
+      rot:
+        x: -0.75
+        y: 0
+        z: 0.8
+        w: 0
+      stand_animation_id: 2201
+      cursor: 53
+      enable_interact_popup: true
+      one_shot_interaction:
+        dialog_option_key: Yoda
+        duration_millis: 1
     clone_guard_members_only_1:
       model_id: 1936
       pos:
@@ -258,7 +301,7 @@ members_only:
         duration_millis: 4000
       interact_radius: 6
       auto_interact_radius: 5
-    liftable_crate:
+    members_only_liftable_crate:
       model_id: 825
       pos:
         x: 816.7
@@ -402,7 +445,7 @@ members_only:
       move_to_interact_offset: 4.9
       one_shot_interaction:
         script: !OpenMinigameStageGroup
-          stage_group_id: 20000
+          stage_group_id: 89
         duration_millis: 1
     members_only_arcade_machine_fleet_commander_popup:
       model_id: 44
@@ -423,7 +466,7 @@ members_only:
       interact_radius: 5
       one_shot_interaction:
         script: !OpenMinigameStageGroup
-          stage_group_id: 20000
+          stage_group_id: 89
         duration_millis: 1
     members_only_arcade_machine_force_connection:
       terrain_object_id: 1359413047
@@ -537,7 +580,7 @@ members_only:
       move_to_interact_offset: 4.9
       one_shot_interaction:
         script: !OpenMinigameStageGroup
-          stage_group_id: 13000
+          stage_group_id: 55
         duration_millis: 1
     members_only_arcade_machine_republic_gunship_popup:
       model_id: 44
@@ -558,7 +601,7 @@ members_only:
       interact_radius: 5
       one_shot_interaction:
         script: !OpenMinigameStageGroup
-          stage_group_id: 13000
+          stage_group_id: 55
         duration_millis: 1
     members_only_arcade_machine_mine_buster_1:
       terrain_object_id: 1281995748
@@ -582,7 +625,7 @@ members_only:
       move_to_interact_offset: 4.9
       one_shot_interaction:
         script: !OpenMinigameStageGroup
-          stage_group_id: 21000
+          stage_group_id: 54
         duration_millis: 1
     members_only_arcade_machine_mine_buster_1_popup:
       model_id: 44
@@ -603,7 +646,7 @@ members_only:
       interact_radius: 5
       one_shot_interaction:
         script: !OpenMinigameStageGroup
-          stage_group_id: 21000
+          stage_group_id: 54
         duration_millis: 1
     members_only_arcade_machine_mine_buster_2:
       terrain_object_id: 1281995747
@@ -627,7 +670,7 @@ members_only:
       move_to_interact_offset: 4.9
       one_shot_interaction:
         script: !OpenMinigameStageGroup
-          stage_group_id: 21000
+          stage_group_id: 54
         duration_millis: 1
     members_only_arcade_machine_mine_buster_2_popup:
       model_id: 44
@@ -648,5 +691,233 @@ members_only:
       interact_radius: 5
       one_shot_interaction:
         script: !OpenMinigameStageGroup
-          stage_group_id: 21000
+          stage_group_id: 54
+        duration_millis: 1
+    # Aqua shoulder pads clone (bald) near bar
+    members_only_ambient_1:
+      possible_model_ids:
+        - 1947
+      # Position: 770.92664, 10.883924, 666.58624
+      # Rotation: -0.7395916 0 -0.6730559
+      # Position: 770.8751, 10.883924, 666.65454
+      # Rotation: -0.56015754 0 -0.828386
+      pos:
+        x: 770.875
+        y: 10.883924
+        z: 666.6
+        w: 1
+      rot:
+        x: -0.75
+        y: 0
+        z: -0.67
+        w: 0
+    members_only_trauma:
+      possible_model_ids:
+        - 1336
+      # Position: 769.4008, 10.883924, 664.69214
+      # Rotation: 0.4673016 0 0.884098
+      # Position: 769.46893, 10.883924, 664.6067
+      # Rotation: 0.40737024 0 0.9132631
+      pos:
+        x: 769.4
+        y: 10.883924
+        z: 664.6
+        w: 1
+      rot:
+        x: 0.5
+        y: 0
+        z: 0.9
+        w: 0
+    # Clone Next to Trauma - Plain
+    members_only_ambient_2:
+      possible_model_ids:
+        - 48
+      # Position: 766.9744, 10.883924, 664.46027
+      # Rotation: -0.76564586 0 0.6432623
+      # Position: 767.16174, 10.883924, 664.695
+      # Rotation: -0.7589512 0 0.65114754
+      pos:
+        x: 767.15
+        y: 10.883924
+        z: 664.695
+        w: 1
+      rot:
+        x: -0.5
+        y: 0
+        z: 0.85
+        w: 0
+    # Clone at end of bar - Plain
+    members_only_ambient_3:
+      possible_model_ids:
+        - 48
+      # Position: 776.3942, 10.883924, 664.21387
+      # Rotation: -0.11764799 0 -0.99305534
+      # Position: 776.48645, 10.883924, 664.21387
+      # Rotation: -0.30365318 0 -0.95278263
+      pos:
+        x: 776.47
+        y: 10.883924
+        z: 664.225
+        w: 1
+      rot:
+        x: -0.35
+        y: 0
+        z: -1
+        w: 0
+    # Clone standing looking away from bar - Aqua
+    members_only_ambient_4:
+      possible_model_ids:
+        - 1952
+      # Position: 776.29254, 10.883924, 668.49133
+      # Rotation: 0.5677208 0 0.82322115
+      # Position: 776.53845, 10.883924, 668.3819
+      # Position: 776.645, 10.883924, 668.5086
+      # Rotation: 0.71462137 0 0.6995115
+      # Position: 776.5084, 10.883924, 668.7244
+      # Rotation: 0.7701743 0 0.6378334
+      # Position: 776.5046, 10.883924, 668.19836
+      # Rotation: 0.6025527 0 0.79807913
+      pos:
+        x: 776.475
+        y: 10.883924
+        z: 668.2
+        w: 1
+      rot:
+        x: 0.75
+        y: 0
+        z: 0.7
+        w: 0
+    # Pantoran Female
+    members_only_ambient_5:
+      possible_model_ids:
+        - 1984
+      # Position: 769.37683, 10.883924, 669.8117
+      # Rotation: -0.71047884 0 -0.70371854
+      # Position: 768.62714, 10.883924, 668.9937
+      # Rotation: -0.67206466 0 -0.7404926
+      # Position: 768.3069, 10.883924, 669.1925
+      # Rotation: -0.43048775 0 -0.9025964
+      # Position: 768.4962, 10.883924, 669.25214
+      # Rotation: -0.58236575 0 -0.81292695
+      # Position: 768.5434, 10.883924, 669.09174
+      # Rotation: -0.63797605 0 -0.77005625
+      # Position: 768.3529, 10.883924, 668.9627
+      # Rotation: -0.5903751 0 -0.807129
+      pos:
+        x: 768.325
+        y: 10.883924
+        z: 668.9
+        w: 1
+      rot:
+        x: -0.67
+        y: 0
+        z: -0.75
+        w: 0
+    # Clone standing looking towards bar - Orange
+    members_only_ambient_6:
+      possible_model_ids:
+        - 1949
+      # Position: 764.4353, 10.883924, 667.0808
+      # Rotation: 0.8905092 0 -0.4549651
+      # Position: 765.38965, 10.883924, 666.4064
+      # Rotation: 0.8774298 0 -0.47970515
+      # Position: 765.3371, 10.883924, 666.2152
+      # Rotation: 0.9157559 0 -0.4017351
+      # Position: 765.2653, 10.883924, 666.12463
+      # Rotation: 0.8970514 0 -0.44192624
+      pos:
+        x: 765.3
+        y: 10.883924
+        z: 666.149
+        w: 1
+      rot:
+        x: 0.95
+        y: 0
+        z: -0.5
+        w: 0
+    # Clone standing looking towards bar - Plain
+    members_only_ambient_7:
+      possible_model_ids:
+        - 48
+      # Position: 766.85376, 10.883924, 670.34296
+      # Rotation: 0.15384626 0 -0.9880948
+      # Position: 766.85443, 10.883924, 670.2408
+      # Rotation: 0.004610112 0 -0.99998933
+      # Position: 766.6536, 10.883924, 669.72015
+      # Rotation: 0.09967454 0 -0.9950201
+      # Position: 766.608, 10.883924, 669.7544
+      # Rotation: 0.08338138 0 -0.9965177
+      pos:
+        x: 766.6
+        y: 10.883924
+        z: 669.775
+        w: 1
+      rot:
+        x: 0
+        y: 0
+        z: -1
+        w: 0
+    # Position: 789.28046, 10.035043, 664.46564
+    # Rotation: 0.02807127 0 0.99960595
+    members_only_three_interactible_crates:
+      model_id: 187
+      pos:
+        x: 789.1
+        y: 10.035043
+        z: 664.5
+        w: 1
+      rot:
+        x: 0.025
+        y: 0
+        z: -1
+        w: 0
+      stand_animation_id: 2301
+      cursor: 54
+      enable_interact_popup: false
+      interact_radius: 5
+      move_to_interact_offset: 4.9
+      one_shot_interaction:
+        player_reaction:
+          animation_id: 3014
+        one_shot_animation_id: 2302
+        duration_millis: 8000
+    #
+    # Orange Clone behind Yoda in dialog
+    # Currently set up as a Camera Positioning NPC for getting proper angles
+    #
+    members_only_ambient_8:
+      key: camera_angle_npc
+      possible_model_ids:
+        - 1949
+      # Position: 781.1131, 10.024177, 675.30963
+      # Rotation: 0.02674849 0 0.99964225
+      # Position: 784.8752, 10.025346, 671.7314
+      # Rotation: 0.027445 0 0.99962336
+      # Position: 784.13, 10.023848, 672.1393
+      # Rotation: -0.013740566 0 0.9999056
+      # Position: 784.7115, 10.025408, 672.95514
+      # Rotation: 0.012577383 0 0.99992096
+      # Position: 783.6475, 10.024543, 673.2466
+      # Rotation: 0.16729957 0 0.98590606
+      # Position: 783.6307, 10.023953, 672.7347
+      # Rotation: 0.049977887 0 0.99875027
+      # Position: 783.8236, 10.024669, 673.1829
+      # Rotation: 0.2575126 0 0.9662749
+      # Position: 783.77765, 10.024708, 673.2639
+      # Rotation: 0.15143159 0 0.9884677
+      # Position: 783.8027, 10.0247345, 673.26245
+      # Rotation: 0.29464197 -0 0.9556077
+      pos:
+        x: 783.795
+        y: 10.023543
+        z: 673.2485
+        w: 1
+      rot:
+        x: 0.3
+        y: 0
+        z: 0.95
+        w: 0
+      cursor: 53
+      one_shot_interaction:
+        dialog_option_key: Camera Angle
         duration_millis: 1
