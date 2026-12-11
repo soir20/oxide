@@ -14,15 +14,29 @@ jedi_temple:
     #
     # Minigames
     #
-
     - button_key: Blaster Training
       script: !OpenMinigameStageGroup
         stage_group_id: 11
       close_dialog: true
 
+    - button_key: Droid Programming
+      script: !OpenMinigameStageGroup
+        stage_group_id: 15
+      close_dialog: true
+
+    - button_key: Infiltration
+      script: !OpenMinigameStageGroup
+        stage_group_id: 8
+      close_dialog: true
+
     - button_key: Lightsaber Duel
       script: !OpenMinigameStageGroup
         stage_group_id: 31000
+      close_dialog: true
+
+    - button_key: Rocket Rescue
+      script: !OpenMinigameStageGroup
+        stage_group_id: 22
       close_dialog: true
 
     - button_key: Saber Strike
@@ -200,4 +214,67 @@ jedi_temple:
           w: 1.0
         choices:
           - button_key: Lightsaber Duel
+            button_text_id: 3793
+
+    #
+    # Workshop
+    #
+    - button_key: Commander Bly
+      npc_key: commander_bly
+      new_dialog:
+        dialog_message_id: 15011
+        speaker_animation_id: 2223
+        zoom: 18
+        camera_placement:
+          x: -330.9
+          y: 11.473
+          z: 1783.75
+          w: 1.0
+        look_at:
+          x: -326.75
+          y: 12.35
+          z: 1775.617
+          w: 1.0
+        choices:
+          - button_key: Droid Programming
+            button_text_id: 3793
+
+    - button_key: Commander Gree
+      npc_key: commander_gree
+      new_dialog:
+        dialog_message_id: 15006
+        speaker_animation_id: 2225
+        zoom: 23.25
+        camera_placement:
+          x: -333.8
+          y: 11.58
+          z: 1787.15
+          w: 1.0
+        look_at:
+          x: -328.0
+          y: 11.58
+          z: 1795.25
+          w: 1.0
+        choices:
+          - button_key: Infiltration
+            button_text_id: 3793
+
+    - button_key: Eeth Koth
+      npc_key: eeth_koth
+      new_dialog:
+        dialog_message_id: 15015
+        speaker_animation_id: 2202
+        zoom: 12
+        camera_placement:
+          x: -350.0
+          y: 11.75
+          z: 1781.45
+          w: 1.0
+        look_at:
+          x: -349.8
+          y: 12.1
+          z: 1775.4371
+          w: 1.0
+        choices:
+          - button_key: Rocket Rescue
             button_text_id: 3793
