@@ -309,7 +309,7 @@ members_only:
       show_name: false
       pos:
         x: 767.9165
-        y: 9.9868
+        y: 10.026612
         z: 679.1341
         w: 1
       rot:
@@ -337,7 +337,7 @@ members_only:
       enable_gravity: false
       pos:
         x: 767.9165
-        y: 9.9868
+        y: 10.026612
         z: 679.1341
         w: 1
       rot:
@@ -357,7 +357,7 @@ members_only:
       enable_gravity: false
       pos:
         x: 767.9165
-        y: 9.9868
+        y: 10.026612
         z: 679.1341
         w: 1
       rot:
