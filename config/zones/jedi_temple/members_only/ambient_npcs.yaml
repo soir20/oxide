@@ -281,6 +281,7 @@ members_only:
       auto_interact_radius: 5
     members_only_liftable_crate:
       model_id: 825
+      name_id: 16677
       pos:
         x: 816.7
         y: 10.04
@@ -777,6 +778,7 @@ members_only:
         w: 0
     members_only_three_interactible_crates:
       model_id: 187
+      name_id: 16678
       pos:
         x: 788.9622
         y: 9.9946
