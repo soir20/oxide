@@ -282,6 +282,7 @@ members_only:
     members_only_liftable_crate:
       model_id: 825
       name_id: 16677
+      show_name: false
       pos:
         x: 816.7
         y: 10.04
@@ -304,6 +305,8 @@ members_only:
         duration_millis: 7000
     members_only_jedi_table:
       model_id: 1010
+      name_id: 17151
+      show_name: false
       pos:
         x: 767.9165
         y: 9.9868
@@ -329,6 +332,8 @@ members_only:
     members_only_jedi_table_jedi_a:
       key: members_only_jedi_table_jedi_a
       model_id: 39
+      name_id: 17152
+      show_name: false
       enable_gravity: false
       pos:
         x: 767.9165
@@ -347,6 +352,8 @@ members_only:
     members_only_jedi_table_jedi_b:
       key: members_only_jedi_table_jedi_b
       model_id: 40
+      name_id: 17153
+      show_name: false
       enable_gravity: false
       pos:
         x: 767.9165
@@ -364,6 +371,8 @@ members_only:
         duration_millis: 1000
     members_only_clones_table:
       model_id: 1010
+      name_id: 17162
+      show_name: false
       pos:
         x: 783.4057
         y: 10.03749
@@ -376,6 +385,8 @@ members_only:
         w: 0
     members_only_clones_table_clone_a:
       model_id: 1112
+      name_id: 17163
+      show_name: false
       enable_gravity: false
       pos:
         x: 783.25
@@ -390,6 +401,8 @@ members_only:
       stand_animation_id: 2585
     members_only_clones_table_clone_b:
       model_id: 1112
+      name_id: 17164
+      show_name: false
       enable_gravity: false
       pos:
         x: 783.6
@@ -779,6 +792,7 @@ members_only:
     members_only_three_interactible_crates:
       model_id: 187
       name_id: 16678
+      show_name: false
       pos:
         x: 788.9622
         y: 9.9946
