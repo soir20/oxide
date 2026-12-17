@@ -686,6 +686,7 @@ impl ZoneInstance {
                     if *add {
                         diff_packets.append(&mut character.stats.add_packets(
                             false,
+                            None,
                             mount_configs,
                             item_configs,
                             customizations,
@@ -704,6 +705,7 @@ impl ZoneInstance {
             character_diffs.new_players_close_to_moved_character,
             moved_character_handle.stats.add_packets(
                 false,
+                None,
                 mount_configs,
                 item_configs,
                 customizations,
@@ -972,6 +974,7 @@ pub fn enter_zone(
     destination_read_handle: &RwLockReadGuard<ZoneInstance>,
     destination_pos: Option<Pos>,
     destination_rot: Option<Pos>,
+    removal_recipients_to_skip: &[u32],
 ) -> Result<Vec<Broadcast>, ProcessPacketError> {
     let destination_pos = destination_pos.unwrap_or(destination_read_handle.default_spawn_pos);
     let destination_rot = destination_rot.unwrap_or(destination_read_handle.default_spawn_rot);
@@ -989,12 +992,13 @@ pub fn enter_zone(
         |possible_character_write_handle, characters_table_write_handle| {
             if let Some(character_write_handle) = possible_character_write_handle {
                 let (_, instance_guid, chunk) = character_write_handle.index1();
-                let other_players_nearby = ZoneInstance::other_players_nearby(
+                let mut other_players_nearby = ZoneInstance::other_players_nearby(
                     Some(player),
                     chunk,
                     instance_guid,
                     characters_table_write_handle,
                 );
+                other_players_nearby.retain(|guid| !removal_recipients_to_skip.contains(guid));
                 broadcasts.push(Broadcast::Multi(
                     other_players_nearby,
                     character_write_handle
@@ -1124,7 +1128,21 @@ fn clean_up_zone(
 #[macro_export]
 macro_rules! teleport_to_zone {
     ($characters_table_write_handle:expr, $player:expr, $zones_table_write_handle:expr,
-     $destination_read_handle:expr, $destination_pos:expr, $destination_rot:expr, $mounts:expr$(,)?) => {{
+     $destination_read_handle:expr, $destination_pos:expr, $destination_rot:expr, $mounts:expr$(,)?) => {
+        $crate::teleport_to_zone!(
+            $characters_table_write_handle,
+            $player,
+            $zones_table_write_handle,
+            $destination_read_handle,
+            $destination_pos,
+            $destination_rot,
+            $mounts,
+            &[],
+        )
+    };
+    ($characters_table_write_handle:expr, $player:expr, $zones_table_write_handle:expr,
+     $destination_read_handle:expr, $destination_pos:expr, $destination_rot:expr, $mounts:expr,
+     $removal_recipients_to_skip:expr$(,)?) => {{
         let character = $crate::game_server::handlers::guid::GuidTableHandle::get(
             $characters_table_write_handle,
             player_guid($player),
@@ -1149,6 +1167,7 @@ macro_rules! teleport_to_zone {
             $destination_read_handle,
             $destination_pos,
             $destination_rot,
+            $removal_recipients_to_skip,
         )?);
 
         if let Some(previous_instance_guid) = possible_previous_instance_guid {

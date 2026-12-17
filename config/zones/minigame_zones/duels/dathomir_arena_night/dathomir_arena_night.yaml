@@ -23,6 +23,7 @@ duel_dathomir_arena_night_singleplayer:
   jump_height_multiplier: 1
   gravity_multiplier: 1
   seconds_per_day: 10800
+  update_previous_location_on_leave: false
   ambient_npcs: &ambient_npcs
     blocks_a:
       model_id: 1403
@@ -80,4 +81,5 @@ duel_dathomir_arena_night_multiplayer:
   jump_height_multiplier: 1
   gravity_multiplier: 1
   seconds_per_day: 10800
+  update_previous_location_on_leave: false
   ambient_npcs: *ambient_npcs

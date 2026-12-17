@@ -155,7 +155,7 @@ pub fn load_navmeshes(
                             stitch_vertices
                                 .entry((*other_layer_index, layer_index))
                                 .or_default()
-                                .push((vertex_index, *other_vertex_index));
+                                .push((*other_vertex_index, vertex_index));
                         }
                     }
                 }
