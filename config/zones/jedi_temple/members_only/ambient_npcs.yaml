@@ -616,7 +616,7 @@ members_only:
       interact_radius: 5
       move_to_interact_offset: 4.9
       one_shot_interaction:
-        script: !OpenMinigameStaeGroup
+        script: !OpenMinigameStageGroup
           stage_group_id: 21000
         duration_millis: 1
     members_only_arcade_machine_mine_buster_1_popup:
