@@ -21,7 +21,6 @@ members_only:
         w: 0
       stand_animation_id: 2201
       cursor: 53
-      enable_interact_popup: true
       notification_icon: 16
       one_shot_interaction:
         dialog_option_key: Ki-Adi-Mundi
@@ -90,7 +89,7 @@ members_only:
         z: 908.5
         w: 1
       rot:
-        x: 1.0
+        x: 1
         y: 0
         z: 0.16
         w: 0
@@ -155,23 +154,25 @@ members_only:
         z: -1
         w: 0
       stand_animation_id: 2530
+
     #
     # Members
     #
     max_rebo:
       model_id: 1014
       name_id: 4782
+      scale: 1.2
       show_name: false
       enable_gravity: false
       pos:
         x: 800.338
-        y: 11.77
-        z: 668.0857
+        y: 11.5452
+        z: 668.086
         w: 1
       rot:
-        x: -0.6742825
+        x: -0.674962
         y: 0
-        z: 0.73847353
+        z: 0.737852
         w: 0
       stand_animation_id: 2579
     jar_jar_binks:
@@ -179,28 +180,47 @@ members_only:
       name_id: 52497
       sub_title_id: 53004
       pos:
-        x: 801.25
-        y: 10.040312
-        z: 678.0
+        x: 801.156
+        y: 10.0003
+        z: 678.1318
         w: 1
       rot:
-        x: -1
+        x: -0.928627
         y: 0
-        z: -0.3
+        z: -0.371014
         w: 0
       cursor: 54
-      enable_interact_popup: true
       interact_radius: 5
       move_to_interact_offset: 4
       one_shot_interaction:
         one_shot_animation_id: 3113
         duration_millis: 10000
+    yoda:
+      key: yoda
+      model_id: 1017
+      name_id: 17237
+      scale: 1.2
+      pos:
+        x: 778.449
+        y: 10.032044
+        z: 681.28
+        w: 1
+      rot:
+        x: -0.75
+        y: 0
+        z: 0.8
+        w: 0
+      stand_animation_id: 2201
+      cursor: 53
+      one_shot_interaction:
+        dialog_option_key: Yoda
+        duration_millis: 1
     clone_guard_members_only_1:
       model_id: 1936
       pos:
-        x: 762.14
-        y: 10.028671
-        z: 680.5
+        x: 761.9692
+        y: 9.9888
+        z: 680.6118
         w: 1
       rot:
         x: 1
@@ -220,8 +240,8 @@ members_only:
       model_id: 1936
       pos:
         x: 762.14
-        y: 10.036716
-        z: 687.5
+        y: 9.9968
+        z: 687.5238
         w: 1
       rot:
         x: 1
@@ -258,8 +278,10 @@ members_only:
         duration_millis: 4000
       interact_radius: 6
       auto_interact_radius: 5
-    liftable_crate:
+    members_only_liftable_crate:
       model_id: 825
+      name_id: 16677
+      show_name: false
       pos:
         x: 816.7
         y: 10.04
@@ -282,10 +304,12 @@ members_only:
         duration_millis: 7000
     members_only_jedi_table:
       model_id: 1010
+      name_id: 17151
+      show_name: false
       pos:
-        x: 768.0
+        x: 767.9165
         y: 10.026612
-        z: 679.1
+        z: 679.1341
         w: 1
       rot:
         x: 0
@@ -307,11 +331,13 @@ members_only:
     members_only_jedi_table_jedi_a:
       key: members_only_jedi_table_jedi_a
       model_id: 39
+      name_id: 17152
+      show_name: false
       enable_gravity: false
       pos:
-        x: 768.0
+        x: 767.9165
         y: 10.026612
-        z: 679.1
+        z: 679.1341
         w: 1
       rot:
         x: 0
@@ -325,11 +351,13 @@ members_only:
     members_only_jedi_table_jedi_b:
       key: members_only_jedi_table_jedi_b
       model_id: 40
+      name_id: 17153
+      show_name: false
       enable_gravity: false
       pos:
-        x: 768.0
+        x: 767.9165
         y: 10.026612
-        z: 679.1
+        z: 679.1341
         w: 1
       rot:
         x: 0
@@ -342,6 +370,8 @@ members_only:
         duration_millis: 1000
     members_only_clones_table:
       model_id: 1010
+      name_id: 17162
+      show_name: false
       pos:
         x: 783.4057
         y: 10.03749
@@ -354,6 +384,8 @@ members_only:
         w: 0
     members_only_clones_table_clone_a:
       model_id: 1112
+      name_id: 17163
+      show_name: false
       enable_gravity: false
       pos:
         x: 783.25
@@ -368,6 +400,8 @@ members_only:
       stand_animation_id: 2585
     members_only_clones_table_clone_b:
       model_id: 1112
+      name_id: 17164
+      show_name: false
       enable_gravity: false
       pos:
         x: 783.6
@@ -650,3 +684,533 @@ members_only:
         script: !OpenMinigameStageGroup
           stage_group_id: 21000
         duration_millis: 1
+    members_only_ambient_1:
+      possible_model_ids:
+        - 1947
+      pos:
+        x: 770.875
+        y: 10.883924
+        z: 666.6
+        w: 1
+      rot:
+        x: -0.75
+        y: 0
+        z: -0.67
+        w: 0
+    members_only_ambient_2:
+      possible_model_ids:
+        - 1881
+      pos:
+        x: 769.4
+        y: 10.883924
+        z: 664.6
+        w: 1
+      rot:
+        x: 0.5
+        y: 0
+        z: 0.9
+        w: 0
+    members_only_ambient_3:
+      possible_model_ids:
+        - 48
+      pos:
+        x: 767.15
+        y: 10.883924
+        z: 664.695
+        w: 1
+      rot:
+        x: -0.5
+        y: 0
+        z: 0.85
+        w: 0
+    members_only_ambient_4:
+      possible_model_ids:
+        - 1946
+      pos:
+        x: 776.47
+        y: 10.883924
+        z: 664.225
+        w: 1
+      rot:
+        x: -0.35
+        y: 0
+        z: -1
+        w: 0
+    members_only_ambient_5:
+      possible_model_ids:
+        - 1952
+      pos:
+        x: 776.475
+        y: 10.883924
+        z: 668.2
+        w: 1
+      rot:
+        x: 0.75
+        y: 0
+        z: 0.7
+        w: 0
+    members_only_ambient_6:
+      possible_model_ids:
+        - 1984
+      pos:
+        x: 768.325
+        y: 10.883924
+        z: 668.9
+        w: 1
+      rot:
+        x: -0.67
+        y: 0
+        z: -0.75
+        w: 0
+    members_only_ambient_7:
+      possible_model_ids:
+        - 1949
+      pos:
+        x: 765.3
+        y: 10.883924
+        z: 666.149
+        w: 1
+      rot:
+        x: 0.95
+        y: 0
+        z: -0.5
+        w: 0
+    members_only_ambient_8:
+      possible_model_ids:
+        - 48
+      pos:
+        x: 766.6
+        y: 10.883924
+        z: 669.775
+        w: 1
+      rot:
+        x: 0
+        y: 0
+        z: -1
+        w: 0
+    members_only_three_interactible_crates:
+      model_id: 187
+      name_id: 16678
+      show_name: false
+      pos:
+        x: 788.9622
+        y: 9.9946
+        z: 664.7081
+        w: 1
+      rot:
+        x: 0.025
+        y: 0
+        z: -1
+        w: 0
+      stand_animation_id: 2301
+      cursor: 54
+      enable_interact_popup: false
+      interact_radius: 5
+      move_to_interact_offset: 4.9
+      one_shot_interaction:
+        player_reaction:
+          animation_id: 3014
+        one_shot_animation_id: 2302
+        duration_millis: 8000
+    members_only_ambient_9:
+      possible_model_ids:
+        - 1949
+      pos:
+        x: 783.7681
+        y: 9.9848
+        z: 673.3276
+        w: 1
+      rot:
+        x: 0.3
+        y: 0
+        z: 0.95
+        w: 0
+    members_only_musician_1:
+      model_id: 627
+      pos:
+        x: 800.0944
+        y: 11.5452
+        z: 664.358
+        w: 1
+      rot:
+        x: -1.1
+        y: 0
+        z: 0.735084
+        w: 0
+      stand_animation_id: 2579
+    members_only_musician_2:
+      model_id: 627
+      pos:
+        x: 802.6985
+        y: 11.5452
+        z: 670.4793
+        w: 1
+      rot:
+        x: -0.798189
+        y: 0
+        z: 0.602408
+        w: 0
+      stand_animation_id: 2579
+    members_only_ambient_droid_1:
+      possible_model_ids:
+        - 2220
+      pos:
+        x: 793.7419
+        y: 10.0003
+        z: 663.1762
+        w: 1
+      rot:
+        x: -0.135484
+        y: 0
+        z: 0.99078
+        w: 0
+    members_only_ambient_10:
+      possible_model_ids:
+        - 2028
+      pos:
+        x: 789.1969
+        y: 9.9948
+        z: 666.624
+        w: 1
+      rot:
+        x: 0.363389
+        y: 0
+        z: 0.931638
+        w: 0
+    members_only_ambient_11:
+      possible_model_ids:
+        - 2029
+      pos:
+        x: 790.2416
+        y: 9.9961
+        z: 665.8784
+        w: 1
+      rot:
+        x: -0.150378
+        y: 0
+        z: 0.988629
+        w: 0
+    members_only_ambient_12:
+      possible_model_ids:
+        - 1984
+      pos:
+        x: 785.3244
+        y: 9.9883
+        z: 674.9688
+        w: 1
+      rot:
+        x: -0.639975
+        y: 0
+        z: -0.768396
+        w: 0
+    members_only_ambient_13:
+      possible_model_ids:
+        - 1898
+      pos:
+        x: 783.5797
+        y: 9.9866
+        z: 675.1894
+        w: 1
+      rot:
+        x: 0.14691
+        y: 0
+        z: -0.98915
+        w: 0
+    members_only_thriller_dancer:
+      model_id: 1966
+      pos:
+        x: 795.7911
+        y: 9.9999
+        z: 672.5327
+        w: 1
+      rot:
+        x: -0.687752
+        y: 0
+        z: 0.725945
+        w: 0
+      stand_animation_id: 3112
+    members_only_ambient_14:
+      possible_model_ids:
+        - 1875
+      pos:
+        x: 795.2407
+        y: 9.9991
+        z: 680.6161
+        w: 1
+      rot:
+        x: 0.528405
+        y: 0
+        z: -0.848993
+        w: 0
+    members_only_ambient_15:
+      possible_model_ids:
+        - 1920
+      pos:
+        x: 796.2746
+        y: 9.9993
+        z: 679.4342
+        w: 1
+      rot:
+        x: -0.542214
+        y: 0
+        z: 0.840241
+        w: 0
+    members_only_ambient_16:
+      possible_model_ids:
+        - 48
+      pos:
+        x: 791.8718
+        y: 9.9981
+        z: 669.0314
+        w: 1
+      rot:
+        x: 0.710029
+        y: 0
+        z: 0.704172
+        w: 0
+    members_only_ambient_17:
+      possible_model_ids:
+        - 1951
+      pos:
+        x: 793.6897
+        y: 9.9998
+        z: 669.8448
+        w: 1
+      rot:
+        x: 0.696352
+        y: 0
+        z: 0.7177
+        w: 0
+    members_only_ambient_18:
+      possible_model_ids:
+        - 1947
+      pos:
+        x: 791.8382
+        y: 9.9985
+        z: 671.435
+        w: 1
+      rot:
+        x: 0.898133
+        y: 0
+        z: 0.439724
+        w: 0
+    members_only_ambient_19:
+      possible_model_ids:
+        - 411
+      pos:
+        x: 794.6791
+        y: 10.0001
+        z: 668.2993
+        w: 1
+      rot:
+        x: 0.019152
+        y: 0
+        z: 0.999817
+        w: 0
+    members_only_ambient_20:
+      possible_model_ids:
+        - 1956
+      pos:
+        x: 798.0988
+        y: 10.0002
+        z: 673.5853
+        w: 1
+      rot:
+        x: -0.858352
+        y: 0
+        z: -0.513061
+        w: 0
+    members_only_ambient_21:
+      possible_model_ids:
+        - 1947
+      pos:
+        x: 795.8936
+        y: 9.9995
+        z: 676.3838
+        w: 1
+      rot:
+        x: -0.172344
+        y: 0
+        z: -0.985037
+        w: 0
+    members_only_ambient_22:
+      possible_model_ids:
+        - 1889
+      pos:
+        x: 804.5599
+        y: 9.9997
+        z: 682.7693
+        w: 1
+      rot:
+        x: 0.99429
+        y: 0
+        z: -0.106713
+        w: 0
+    members_only_ambient_23:
+      possible_model_ids:
+        - 220
+      pos:
+        x: 797.6601
+        y: 10
+        z: 675.1251
+        w: 1
+      rot:
+        x: -0.732879
+        y: 0
+        z: -0.680359
+        w: 0
+    members_only_ambient_24:
+      possible_model_ids:
+        - 1106
+      pos:
+        x: 792.6843
+        y: 9.9992
+        z: 674.4824
+        w: 1
+      rot:
+        x: 0.82273
+        y: 0
+        z: -0.568432
+        w: 0
+    members_only_ambient_25:
+      possible_model_ids:
+        - 224
+      pos:
+        x: 790.3853
+        y: 9.9963
+        z: 673.4061
+        w: 1
+      rot:
+        x: 0.979997
+        y: 0
+        z: -0.19901
+        w: 0
+    members_only_ambient_26:
+      possible_model_ids:
+        - 222
+      pos:
+        x: 817.3304
+        y: 10
+        z: 696.7276
+        w: 1
+      rot:
+        x: 0.970373
+        y: 0
+        z: -0.24161
+        w: 0
+    members_only_ambient_27:
+      possible_model_ids:
+        - 2011
+      pos:
+        x: 818.2019
+        y: 10
+        z: 695.4256
+        w: 1
+      rot:
+        x: 0.99446
+        y: 0
+        z: -0.105111
+        w: 0
+    members_only_ambient_28:
+      possible_model_ids:
+        - 1911
+      pos:
+        x: 793.4616
+        y: 9.9992
+        z: 676.1451
+        w: 1
+      rot:
+        x: 0.458307
+        y: 0
+        z: -0.888794
+        w: 0
+    members_only_ambient_29:
+      possible_model_ids:
+        - 2014
+      pos:
+        x: 806.3415
+        y: 10
+        z: 682.6305
+        w: 1
+      rot:
+        x: -0.993527
+        y: 0
+        z: 0.113596
+        w: 0
+    members_only_ambient_droid_2:
+      possible_model_ids:
+        - 646
+      pos:
+        x: 802.2708
+        y: 9.9994
+        z: 693.3984
+        w: 1
+      rot:
+        x: -0.530531
+        y: 0
+        z: -0.847666
+        w: 0
+    members_only_ambient_30:
+      possible_model_ids:
+        - 1913
+      pos:
+        x: 770.8582
+        y: 9.9989
+        z: 691.6251
+        w: 1
+      rot:
+        x: -0.999505
+        y: 0
+        z: -0.031454
+        w: 0
+    members_only_ambient_31:
+      possible_model_ids:
+        - 1927
+      pos:
+        x: 769.2564
+        y: 9.9984
+        z: 690.6539
+        w: 1
+      rot:
+        x: 0.720864
+        y: 0
+        z: 0.693076
+        w: 0
+    members_only_ambient_droid_3:
+      possible_model_ids:
+        - 643
+      pos:
+        x: 762.4131
+        y: 10.8439
+        z: 670.4016
+        w: 1
+      rot:
+        x: 0.749473
+        y: 0
+        z: -0.662035
+        w: 0
+    members_only_kowakian_monkey_lizard:
+      model_id: 2438
+      pos:
+        x: 790.3668
+        y: 19.0174
+        z: 662.4703
+        w: 1
+      rot:
+        x: -0.479035
+        y: 0
+        z: 0.877796
+        w: 0
+    members_only_ambient_32:
+      possible_model_ids:
+        - 1880
+      pos:
+        x: 777.6222
+        y: 10.8439
+        z: 669.6193
+        w: 1
+      rot:
+        x: -0.667937
+        y: 0
+        z: -0.744217
+        w: 0
