@@ -1,11 +1,23 @@
 ---
 members_only:
   dialog_choices:
+    #
+    # General Dialog Options
+    #
+    - button_key: Exit
+      close_dialog: true
+
+    #
+    # Minigames
+    #
     - button_key: Crystal Attunement
       script: !OpenMinigameStageGroup
         stage_group_id: 16000
       close_dialog: true
 
+    #
+    # Lightsaber Construction Chamber
+    #
     - button_key: Ki-Adi-Mundi
       npc_key: ki-adi-mundi
       new_dialog:
@@ -25,3 +37,26 @@ members_only:
         choices:
           - button_key: Crystal Attunement
             button_text_id: 44184
+
+    #
+    # Officers Club
+    #
+    - button_key: Yoda
+      npc_key: yoda
+      new_dialog:
+        dialog_message_id: 17238
+        speaker_animation_id: 2202
+        zoom: 35
+        camera_placement:
+          x: 777.054
+          y: 10.915
+          z: 683.18
+          w: 1
+        look_at:
+          x: 781.1755
+          y: 10.1399
+          z: 678.891
+          w: 1
+        choices:
+          - button_key: Exit
+            button_text_id: 19147
