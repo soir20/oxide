@@ -338,9 +338,91 @@ impl Bvh {
         true
     }
 
+    pub fn first_hit(&self, start: [f32; 3], end: [f32; 3]) -> Option<RayHit> {
+        let start_vec = Vec3::from(start);
+        let end_vec = Vec3::from(end);
+        let length = (end_vec - start_vec).length();
+        if length < EPSILON {
+            return None;
+        }
+
+        let mut nearest: Option<RayHit> = None;
+        for instance in self
+            .root
+            .traverse(&segment_aabb(start_vec, end_vec), &self.instances)
+        {
+            let Some(template) = self.templates.get(instance.bvh_index) else {
+                continue;
+            };
+
+            let local_start = instance.global_to_local.transform_point3(start_vec);
+            let local_end = instance.global_to_local.transform_point3(end_vec);
+            let local_delta = local_end - local_start;
+            let local_length = local_delta.length();
+            if local_length < EPSILON {
+                continue;
+            }
+            let ray = Ray::new(
+                local_start.to_array().into(),
+                (local_delta / local_length).to_array().into(),
+            );
+
+            for triangle in template.bvh.traverse(
+                &segment_aabb(local_start, local_end),
+                &template.baked_triangles,
+            ) {
+                let corners = triangle
+                    .indices
+                    .map(|index| Vec3::from(vertex_from_index(&template.vertices, index)));
+                let hit = ray
+                    .intersects_triangle(
+                        &corners[0].to_array().into(),
+                        &corners[1].to_array().into(),
+                        &corners[2].to_array().into(),
+                    )
+                    .distance;
+                if !(0.0..=local_length).contains(&hit) {
+                    continue;
+                }
+
+                let distance = hit / local_length * length;
+                if nearest.is_some_and(|best| best.distance <= distance) {
+                    continue;
+                }
+
+                let local_normal = (corners[1] - corners[0]).cross(corners[2] - corners[0]);
+                let mut normal = (instance.global_to_local.matrix3.transpose() * local_normal)
+                    .normalize_or_zero();
+                if normal.dot(end_vec - start_vec) > 0.0 {
+                    normal = -normal;
+                }
+                nearest = Some(RayHit {
+                    distance,
+                    normal: normal.to_array(),
+                });
+            }
+        }
+
+        nearest
+    }
+
     pub fn aabb(&self) -> Aabb<f32, 3> {
         self.aabb
     }
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct RayHit {
+    pub distance: f32,
+    pub normal: [f32; 3],
+}
+
+fn segment_aabb(start: Vec3, end: Vec3) -> Aabb<f32, 3> {
+    let margin = Vec3::splat(EPSILON);
+    Aabb::with_bounds(
+        (start.min(end) - margin).to_array().into(),
+        (start.max(end) + margin).to_array().into(),
+    )
 }
 
 const BVH_MAGIC: &[u8; 9] = b"OXIDE_BVH";
@@ -384,4 +466,77 @@ pub fn read_bvh(file: &File) -> Result<Bvh, pot::Error> {
     let mut buffer = Vec::new();
     decoder.read_to_end(&mut buffer)?;
     pot::from_slice(&buffer)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn test_bvh() -> Bvh {
+        let vertices = vec![
+            [0.0, 2.0, 0.0],
+            [10.0, 2.0, 0.0],
+            [10.0, 2.0, 10.0],
+            [0.0, 2.0, 10.0],
+            [5.0, 2.0, 0.0],
+            [5.0, 6.0, 0.0],
+            [5.0, 6.0, 10.0],
+            [5.0, 2.0, 10.0],
+        ];
+        let triangles = vec![[0, 2, 1], [0, 3, 2], [4, 6, 5], [4, 7, 6]];
+        let global_triangles: Vec<[[f32; 3]; 3]> = triangles
+            .iter()
+            .map(|triangle: &[u16; 3]| triangle.map(|index| vertices[usize::from(index)]))
+            .collect();
+        Bvh::new(
+            vec![BvhTemplate::new(vertices, triangles)],
+            vec![BvhInstance::new(
+                0,
+                [0.0; 3],
+                [0.0; 3],
+                1.0,
+                global_triangles.into_iter(),
+            )],
+        )
+    }
+
+    #[test]
+    fn test_a_downward_segment_finds_the_floor() {
+        let hit = test_bvh()
+            .first_hit([2.0, 5.0, 4.0], [2.0, -5.0, 4.0])
+            .expect("the floor is under the segment");
+        assert!((hit.distance - 3.0).abs() < 1e-3, "{hit:?}");
+        assert!(hit.normal[1].abs() > 0.99 && hit.normal[1] > 0.0, "{hit:?}");
+    }
+
+    #[test]
+    fn test_the_back_of_a_triangle_is_not_hit() {
+        let bvh = test_bvh();
+        assert!(bvh.first_hit([2.0, -5.0, 4.0], [2.0, 5.0, 4.0]).is_none());
+        assert!(bvh.first_hit([8.0, 4.0, 5.0], [3.0, 4.0, 5.0]).is_none());
+    }
+
+    #[test]
+    fn test_a_sideways_segment_finds_the_wall_and_its_normal() {
+        let hit = test_bvh()
+            .first_hit([3.0, 4.0, 5.0], [8.0, 4.0, 5.0])
+            .expect("the wall is across the segment");
+        assert!((hit.distance - 2.0).abs() < 1e-3, "{hit:?}");
+        assert!(hit.normal[0] < -0.99, "the normal faces the start: {hit:?}");
+    }
+
+    #[test]
+    fn test_a_segment_that_stops_short_finds_nothing() {
+        let bvh = test_bvh();
+        assert!(bvh.first_hit([3.0, 4.0, 5.0], [4.5, 4.0, 5.0]).is_none());
+        assert!(bvh.first_hit([2.0, 5.0, 4.0], [2.0, 3.0, 4.0]).is_none());
+    }
+
+    #[test]
+    fn test_the_first_of_two_surfaces_is_found() {
+        let hit = test_bvh()
+            .first_hit([1.0, 3.0, 5.0], [9.0, 1.0, 5.0])
+            .expect("the wall comes first");
+        assert!(hit.distance < 5.0, "{hit:?}");
+    }
 }

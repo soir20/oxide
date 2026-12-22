@@ -17,6 +17,7 @@ pub mod player_update;
 pub mod reference_data;
 pub mod saber_duel;
 pub mod saber_strike;
+pub mod speeder_race;
 pub mod squad;
 pub mod store;
 pub mod time;

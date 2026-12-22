@@ -22,6 +22,7 @@ duel_training_room_singleplayer:
   jump_height_multiplier: 1
   gravity_multiplier: 1
   seconds_per_day: 10800
+  update_previous_location_on_leave: false
 duel_training_room_multiplayer:
   guid: 203
   max_players: 2
@@ -45,3 +46,4 @@ duel_training_room_multiplayer:
   jump_height_multiplier: 1
   gravity_multiplier: 1
   seconds_per_day: 10800
+  update_previous_location_on_leave: false

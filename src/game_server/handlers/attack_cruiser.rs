@@ -28,6 +28,7 @@ use crate::{
                 handle_minigame_packet_write, MinigameCountdown, MinigameRemovePlayerResult,
                 MinigameStopwatch, PlayerMinigameStats, SharedMinigameTypeData,
             },
+            normalize_angle,
             unique_guid::player_guid,
         },
         packets::{
@@ -172,10 +173,6 @@ fn show_hud_message(recipients: &[u32], message: &AttackCruiserHudMessageConfig)
             },
         })],
     )
-}
-
-fn normalize_angle(angle_radians: f32) -> f32 {
-    (angle_radians + PI).rem_euclid(2.0 * PI) - PI
 }
 
 fn normalize_angle_positive(angle_radians: f32) -> f32 {
