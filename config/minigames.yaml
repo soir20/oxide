@@ -5201,147 +5201,147 @@ categories:
           members_only: false
           stage_select_map_name: speeders
           stages:
-            # Orto Plutonia - Easy
-            - !Stage
-              guid: 103
-              name_id: 7024
-              description_id: 15125
-              stage_icon_id: 233
-              start_screen_icon_id: 1795
-              min_players: 1
-              max_players: 1
-              difficulty: 1
-              start_sound_id: 1508
-              members_only: false
-              require_previous_completed: false
-              link_name: stage
-              short_name: stage02
-              minigame_type:
-                !SaberStrike
-                saber_strike_stage_id: 1
-              zone_template_guid: 200
-              score_to_credits_expression: 0
-              challenges:
-                # Combo
-                - guid: 44
-                  name_id: 15121
-                  description_id: 33906
-                  min_players: 1
-                  max_players: 1
-                  start_sound_id: 3024
-                  members_only: false
-                  minigame_type:
-                    !SaberStrike
-                    saber_strike_stage_id: 1
-                  zone_template_guid: 200
-                  score_to_credits_expression: 0
-                # Slow-mo
-                - guid: 102
-                  name_id: 15120
-                  description_id: 33907
-                  min_players: 1
-                  max_players: 1
-                  start_sound_id: 3025
-                  members_only: false
-                  minigame_type:
-                    !SaberStrike
-                    saber_strike_stage_id: 1
-                  zone_template_guid: 200
-                  score_to_credits_expression: 0
-            # Orto Plutonia - Medium
-            - !Stage
-              guid: 109
-              name_id: 7025
-              description_id: 15125
-              stage_icon_id: 234
-              start_screen_icon_id: 1796
-              min_players: 1
-              max_players: 1
-              difficulty: 1
-              start_sound_id: 1508
-              members_only: true
-              require_previous_completed: false
-              link_name: stage
-              short_name: stage05
-              minigame_type:
-                !SaberStrike
-                saber_strike_stage_id: 1
-              zone_template_guid: 200
-              score_to_credits_expression: 0
-              challenges:
-                # Combo
-                - guid: 47
-                  name_id: 15121
-                  description_id: 33906
-                  min_players: 1
-                  max_players: 1
-                  start_sound_id: 3024
-                  members_only: true
-                  minigame_type:
-                    !SaberStrike
-                    saber_strike_stage_id: 1
-                  zone_template_guid: 200
-                  score_to_credits_expression: 0
-                # Slow-mo
-                - guid: 108
-                  name_id: 15120
-                  description_id: 33907
-                  min_players: 1
-                  max_players: 1
-                  start_sound_id: 3025
-                  members_only: true
-                  minigame_type:
-                    !SaberStrike
-                    saber_strike_stage_id: 1
-                  zone_template_guid: 200
-                  score_to_credits_expression: 0
-            # Orto Plutonia - Hard
-            - !Stage
-              guid: 111
-              name_id: 7026
-              description_id: 15125
-              stage_icon_id: 1919
-              start_screen_icon_id: 1797
-              min_players: 1
-              max_players: 1
-              difficulty: 1
-              start_sound_id: 1508
-              members_only: true
-              require_previous_completed: false
-              link_name: stage
-              short_name: stage06
-              minigame_type:
-                !SaberStrike
-                saber_strike_stage_id: 1
-              zone_template_guid: 200
-              score_to_credits_expression: 0
-              challenges:
-                # Combo
-                - guid: 48
-                  name_id: 15121
-                  description_id: 33906
-                  min_players: 1
-                  max_players: 1
-                  start_sound_id: 3024
-                  members_only: true
-                  minigame_type:
-                    !SaberStrike
-                    saber_strike_stage_id: 1
-                  zone_template_guid: 200
-                  score_to_credits_expression: 0
-                # Slow-mo
-                - guid: 110
-                  name_id: 15120
-                  description_id: 33907
-                  min_players: 1
-                  max_players: 1
-                  start_sound_id: 3025
-                  members_only: true
-                  minigame_type:
-                    !SaberStrike
-                    saber_strike_stage_id: 1
-                  zone_template_guid: 200
-                  score_to_credits_expression: 0
+            # # Orto Plutonia - Easy
+            # - !Stage
+            #   guid: 103
+            #   name_id: 7024
+            #   description_id: 15125
+            #   stage_icon_id: 233
+            #   start_screen_icon_id: 1795
+            #   min_players: 1
+            #   max_players: 1
+            #   difficulty: 1
+            #   start_sound_id: 1508
+            #   members_only: false
+            #   require_previous_completed: false
+            #   link_name: stage
+            #   short_name: stage02
+            #   minigame_type:
+            #     !SaberStrike
+            #     saber_strike_stage_id: 1
+            #   zone_template_guid: 200
+            #   score_to_credits_expression: 0
+            #   challenges:
+            #     # Combo
+            #     - guid: 44
+            #       name_id: 15121
+            #       description_id: 33906
+            #       min_players: 1
+            #       max_players: 1
+            #       start_sound_id: 3024
+            #       members_only: false
+            #       minigame_type:
+            #         !SaberStrike
+            #         saber_strike_stage_id: 1
+            #       zone_template_guid: 200
+            #       score_to_credits_expression: 0
+            #     # Slow-mo
+            #     - guid: 102
+            #       name_id: 15120
+            #       description_id: 33907
+            #       min_players: 1
+            #       max_players: 1
+            #       start_sound_id: 3025
+            #       members_only: false
+            #       minigame_type:
+            #         !SaberStrike
+            #         saber_strike_stage_id: 1
+            #       zone_template_guid: 200
+            #       score_to_credits_expression: 0
+            # # Orto Plutonia - Medium
+            # - !Stage
+            #   guid: 109
+            #   name_id: 7025
+            #   description_id: 15125
+            #   stage_icon_id: 234
+            #   start_screen_icon_id: 1796
+            #   min_players: 1
+            #   max_players: 1
+            #   difficulty: 1
+            #   start_sound_id: 1508
+            #   members_only: true
+            #   require_previous_completed: false
+            #   link_name: stage
+            #   short_name: stage05
+            #   minigame_type:
+            #     !SaberStrike
+            #     saber_strike_stage_id: 1
+            #   zone_template_guid: 200
+            #   score_to_credits_expression: 0
+            #   challenges:
+            #     # Combo
+            #     - guid: 47
+            #       name_id: 15121
+            #       description_id: 33906
+            #       min_players: 1
+            #       max_players: 1
+            #       start_sound_id: 3024
+            #       members_only: true
+            #       minigame_type:
+            #         !SaberStrike
+            #         saber_strike_stage_id: 1
+            #       zone_template_guid: 200
+            #       score_to_credits_expression: 0
+            #     # Slow-mo
+            #     - guid: 108
+            #       name_id: 15120
+            #       description_id: 33907
+            #       min_players: 1
+            #       max_players: 1
+            #       start_sound_id: 3025
+            #       members_only: true
+            #       minigame_type:
+            #         !SaberStrike
+            #         saber_strike_stage_id: 1
+            #       zone_template_guid: 200
+            #       score_to_credits_expression: 0
+            # # Orto Plutonia - Hard
+            # - !Stage
+            #   guid: 111
+            #   name_id: 7026
+            #   description_id: 15125
+            #   stage_icon_id: 1919
+            #   start_screen_icon_id: 1797
+            #   min_players: 1
+            #   max_players: 1
+            #   difficulty: 1
+            #   start_sound_id: 1508
+            #   members_only: true
+            #   require_previous_completed: false
+            #   link_name: stage
+            #   short_name: stage06
+            #   minigame_type:
+            #     !SaberStrike
+            #     saber_strike_stage_id: 1
+            #   zone_template_guid: 200
+            #   score_to_credits_expression: 0
+            #   challenges:
+            #     # Combo
+            #     - guid: 48
+            #       name_id: 15121
+            #       description_id: 33906
+            #       min_players: 1
+            #       max_players: 1
+            #       start_sound_id: 3024
+            #       members_only: true
+            #       minigame_type:
+            #         !SaberStrike
+            #         saber_strike_stage_id: 1
+            #       zone_template_guid: 200
+            #       score_to_credits_expression: 0
+            #     # Slow-mo
+            #     - guid: 110
+            #       name_id: 15120
+            #       description_id: 33907
+            #       min_players: 1
+            #       max_players: 1
+            #       start_sound_id: 3025
+            #       members_only: true
+            #       minigame_type:
+            #         !SaberStrike
+            #         saber_strike_stage_id: 1
+            #       zone_template_guid: 200
+            #       score_to_credits_expression: 0
             # Coruscant - Easy
             - !Stage
               guid: 101
@@ -6219,127 +6219,127 @@ categories:
                       slows_down: true
               zone_template_guid: 223
               score_to_credits_expression: 0
-              challenges:
-                # Combo
-                - guid: 43
-                  name_id: 15121
-                  description_id: 33906
-                  min_players: 1
-                  max_players: 1
-                  start_sound_id: 3024
-                  members_only: false
-                  minigame_type:
-                    !SaberStrike
-                    saber_strike_stage_id: 1
-                  zone_template_guid: 200
-                  score_to_credits_expression: 0
-                # Slow-mo
-                - guid: 100
-                  name_id: 15120
-                  description_id: 33907
-                  min_players: 1
-                  max_players: 1
-                  start_sound_id: 3025
-                  members_only: false
-                  minigame_type:
-                    !SaberStrike
-                    saber_strike_stage_id: 1
-                  zone_template_guid: 200
-                  score_to_credits_expression: 0
-            # Coruscant - Medium
-            - !Stage
-              guid: 105
-              name_id: 7022
-              description_id: 15124
-              stage_icon_id: 231
-              start_screen_icon_id: 1793
-              min_players: 1
-              max_players: 1
-              difficulty: 1
-              start_sound_id: 1507
-              members_only: true
-              require_previous_completed: false
-              link_name: stage
-              short_name: stage03
-              minigame_type:
-                !SaberStrike
-                saber_strike_stage_id: 1
-              zone_template_guid: 200
-              score_to_credits_expression: 0
-              challenges:
-                # Combo
-                - guid: 45
-                  name_id: 15121
-                  description_id: 33906
-                  min_players: 1
-                  max_players: 1
-                  start_sound_id: 3024
-                  members_only: true
-                  minigame_type:
-                    !SaberStrike
-                    saber_strike_stage_id: 1
-                  zone_template_guid: 200
-                  score_to_credits_expression: 0
-                # Slow-mo
-                - guid: 104
-                  name_id: 15120
-                  description_id: 33907
-                  min_players: 1
-                  max_players: 1
-                  start_sound_id: 3025
-                  members_only: true
-                  minigame_type:
-                    !SaberStrike
-                    saber_strike_stage_id: 1
-                  zone_template_guid: 200
-                  score_to_credits_expression: 0
-            # Coruscant - Hard
-            - !Stage
-              guid: 107
-              name_id: 7023
-              description_id: 15124
-              stage_icon_id: 232
-              start_screen_icon_id: 1794
-              min_players: 1
-              max_players: 1
-              difficulty: 1
-              start_sound_id: 1507
-              members_only: true
-              require_previous_completed: false
-              link_name: stage
-              short_name: stage04
-              minigame_type:
-                !SaberStrike
-                saber_strike_stage_id: 1
-              zone_template_guid: 200
-              score_to_credits_expression: 0
-              challenges:
-                # Combo
-                - guid: 46
-                  name_id: 15121
-                  description_id: 33906
-                  min_players: 1
-                  max_players: 1
-                  start_sound_id: 3024
-                  members_only: true
-                  minigame_type:
-                    !SaberStrike
-                    saber_strike_stage_id: 1
-                  zone_template_guid: 200
-                  score_to_credits_expression: 0
-                # Slow-mo
-                - guid: 106
-                  name_id: 15120
-                  description_id: 33907
-                  min_players: 1
-                  max_players: 1
-                  start_sound_id: 3025
-                  members_only: true
-                  minigame_type:
-                    !SaberStrike
-                    saber_strike_stage_id: 1
-                  zone_template_guid: 200
-                  score_to_credits_expression: 0
+            #   challenges:
+            #     # Combo
+            #     - guid: 43
+            #       name_id: 15121
+            #       description_id: 33906
+            #       min_players: 1
+            #       max_players: 1
+            #       start_sound_id: 3024
+            #       members_only: false
+            #       minigame_type:
+            #         !SaberStrike
+            #         saber_strike_stage_id: 1
+            #       zone_template_guid: 200
+            #       score_to_credits_expression: 0
+            #     # Slow-mo
+            #     - guid: 100
+            #       name_id: 15120
+            #       description_id: 33907
+            #       min_players: 1
+            #       max_players: 1
+            #       start_sound_id: 3025
+            #       members_only: false
+            #       minigame_type:
+            #         !SaberStrike
+            #         saber_strike_stage_id: 1
+            #       zone_template_guid: 200
+            #       score_to_credits_expression: 0
+            # # Coruscant - Medium
+            # - !Stage
+            #   guid: 105
+            #   name_id: 7022
+            #   description_id: 15124
+            #   stage_icon_id: 231
+            #   start_screen_icon_id: 1793
+            #   min_players: 1
+            #   max_players: 1
+            #   difficulty: 1
+            #   start_sound_id: 1507
+            #   members_only: true
+            #   require_previous_completed: false
+            #   link_name: stage
+            #   short_name: stage03
+            #   minigame_type:
+            #     !SaberStrike
+            #     saber_strike_stage_id: 1
+            #   zone_template_guid: 200
+            #   score_to_credits_expression: 0
+            #   challenges:
+            #     # Combo
+            #     - guid: 45
+            #       name_id: 15121
+            #       description_id: 33906
+            #       min_players: 1
+            #       max_players: 1
+            #       start_sound_id: 3024
+            #       members_only: true
+            #       minigame_type:
+            #         !SaberStrike
+            #         saber_strike_stage_id: 1
+            #       zone_template_guid: 200
+            #       score_to_credits_expression: 0
+            #     # Slow-mo
+            #     - guid: 104
+            #       name_id: 15120
+            #       description_id: 33907
+            #       min_players: 1
+            #       max_players: 1
+            #       start_sound_id: 3025
+            #       members_only: true
+            #       minigame_type:
+            #         !SaberStrike
+            #         saber_strike_stage_id: 1
+            #       zone_template_guid: 200
+            #       score_to_credits_expression: 0
+            # # Coruscant - Hard
+            # - !Stage
+            #   guid: 107
+            #   name_id: 7023
+            #   description_id: 15124
+            #   stage_icon_id: 232
+            #   start_screen_icon_id: 1794
+            #   min_players: 1
+            #   max_players: 1
+            #   difficulty: 1
+            #   start_sound_id: 1507
+            #   members_only: true
+            #   require_previous_completed: false
+            #   link_name: stage
+            #   short_name: stage04
+            #   minigame_type:
+            #     !SaberStrike
+            #     saber_strike_stage_id: 1
+            #   zone_template_guid: 200
+            #   score_to_credits_expression: 0
+            #   challenges:
+            #     # Combo
+            #     - guid: 46
+            #       name_id: 15121
+            #       description_id: 33906
+            #       min_players: 1
+            #       max_players: 1
+            #       start_sound_id: 3024
+            #       members_only: true
+            #       minigame_type:
+            #         !SaberStrike
+            #         saber_strike_stage_id: 1
+            #       zone_template_guid: 200
+            #       score_to_credits_expression: 0
+            #     # Slow-mo
+            #     - guid: 106
+            #       name_id: 15120
+            #       description_id: 33907
+            #       min_players: 1
+            #       max_players: 1
+            #       start_sound_id: 3025
+            #       members_only: true
+            #       minigame_type:
+            #         !SaberStrike
+            #         saber_strike_stage_id: 1
+            #       zone_template_guid: 200
+            #       score_to_credits_expression: 0
 
       # Galactic Forces
       - guid: 1023
@@ -7487,6 +7487,7 @@ categories:
         sort_order: 7
         tutorial_swf: HowtoStarDestroyer.swf
         stage_group:
+          # Attack Cruiser
           guid: 16
           name_id: 9228
           description_id: 9228
@@ -8560,6 +8561,311 @@ categories:
                         interval_millis: 5000
               zone_template_guid: 250
               score_to_credits_expression: x / 129
+            # # Campaign
+            # - !StageGroup
+            #   guid: 72
+            #   name_id: 19814
+            #   description_id: 14
+            #   icon_id: 373
+            #   stage_icon_id: 4502
+            #   members_only: false
+            #   require_previous_completed: false
+            #   show_stage_numbers: false
+            #   stage_select_map_name: starDestroyer
+            #   short_name: sp
+            #   stages:
+            #     # Coruscant
+            #     - !Stage
+            #       guid: 601
+            #       name_id: 15093
+            #       description_id: 15096
+            #       stage_icon_id: 380
+            #       start_screen_icon_id: 2089
+            #       min_players: 1
+            #       max_players: 1
+            #       difficulty: 1
+            #       start_sound_id: 2243
+            #       members_only: true
+            #       require_previous_completed: false
+            #       link_name: stage
+            #       short_name: stage03
+            #       minigame_type:
+            #         !SaberStrike
+            #         saber_strike_stage_id: 1
+            #       zone_template_guid: 200
+            #       score_to_credits_expression: 0
+            #       challenges:
+            #         # Sudden Death
+            #         - guid: 602
+            #           name_id: 15042
+            #           description_id: 15046
+            #           min_players: 1
+            #           max_players: 1
+            #           start_sound_id: 3339
+            #           members_only: true
+            #           minigame_type:
+            #             !SaberStrike
+            #             saber_strike_stage_id: 1
+            #           zone_template_guid: 200
+            #           score_to_credits_expression: 0
+            #         # Mega Enemies
+            #         - guid: 603
+            #           name_id: 15043
+            #           description_id: 15047
+            #           min_players: 1
+            #           max_players: 1
+            #           start_sound_id: 3340
+            #           members_only: true
+            #           minigame_type:
+            #             !SaberStrike
+            #             saber_strike_stage_id: 1
+            #           zone_template_guid: 200
+            #           score_to_credits_expression: 0
+            #         # Score Attack
+            #         - guid: 670
+            #           name_id: 15041
+            #           description_id: 15045
+            #           min_players: 1
+            #           max_players: 1
+            #           start_sound_id: 3338
+            #           members_only: true
+            #           minigame_type:
+            #             !SaberStrike
+            #             saber_strike_stage_id: 1
+            #           zone_template_guid: 200
+            #           score_to_credits_expression: 0
+            #         # Time Attack
+            #         - guid: 671
+            #           name_id: 15040
+            #           description_id: 15044
+            #           min_players: 1
+            #           max_players: 1
+            #           start_sound_id: 3337
+            #           members_only: true
+            #           minigame_type:
+            #             !SaberStrike
+            #             saber_strike_stage_id: 1
+            #           zone_template_guid: 200
+            #           score_to_credits_expression: 0
+            #     # Geonosis
+            #     - !Stage
+            #       guid: 604
+            #       name_id: 15094
+            #       description_id: 15097
+            #       stage_icon_id: 381
+            #       start_screen_icon_id: 2090
+            #       min_players: 1
+            #       max_players: 1
+            #       difficulty: 1
+            #       start_sound_id: 2244
+            #       members_only: true
+            #       require_previous_completed: false
+            #       link_name: stage
+            #       short_name: stage02
+            #       minigame_type:
+            #         !SaberStrike
+            #         saber_strike_stage_id: 1
+            #       zone_template_guid: 200
+            #       score_to_credits_expression: 0
+            #       challenges:
+            #         # Sudden Death
+            #         - guid: 605
+            #           name_id: 15042
+            #           description_id: 15046
+            #           min_players: 1
+            #           max_players: 1
+            #           start_sound_id: 3339
+            #           members_only: true
+            #           minigame_type:
+            #             !SaberStrike
+            #             saber_strike_stage_id: 1
+            #           zone_template_guid: 200
+            #           score_to_credits_expression: 0
+            #         # Mega Enemies
+            #         - guid: 606
+            #           name_id: 15043
+            #           description_id: 15047
+            #           min_players: 1
+            #           max_players: 1
+            #           start_sound_id: 3340
+            #           members_only: true
+            #           minigame_type:
+            #             !SaberStrike
+            #             saber_strike_stage_id: 1
+            #           zone_template_guid: 200
+            #           score_to_credits_expression: 0
+            #         # Score Attack
+            #         - guid: 672
+            #           name_id: 15041
+            #           description_id: 15045
+            #           min_players: 1
+            #           max_players: 1
+            #           start_sound_id: 3338
+            #           members_only: true
+            #           minigame_type:
+            #             !SaberStrike
+            #             saber_strike_stage_id: 1
+            #           zone_template_guid: 200
+            #           score_to_credits_expression: 0
+            #         # Time Attack
+            #         - guid: 673
+            #           name_id: 15040
+            #           description_id: 15044
+            #           min_players: 1
+            #           max_players: 1
+            #           start_sound_id: 3337
+            #           members_only: true
+            #           minigame_type:
+            #             !SaberStrike
+            #             saber_strike_stage_id: 1
+            #           zone_template_guid: 200
+            #           score_to_credits_expression: 0
+            #     # Outer Rim
+            #     - !Stage
+            #       guid: 607
+            #       name_id: 15095
+            #       description_id: 15098
+            #       stage_icon_id: 379
+            #       start_screen_icon_id: 2091
+            #       min_players: 1
+            #       max_players: 1
+            #       difficulty: 1
+            #       start_sound_id: 2245
+            #       members_only: false
+            #       require_previous_completed: false
+            #       link_name: stage
+            #       short_name: stage01
+            #       minigame_type:
+            #         !SaberStrike
+            #         saber_strike_stage_id: 1
+            #       zone_template_guid: 200
+            #       score_to_credits_expression: 0
+            #       challenges:
+            #         # Sudden Death
+            #         - guid: 608
+            #           name_id: 15042
+            #           description_id: 15046
+            #           min_players: 1
+            #           max_players: 1
+            #           start_sound_id: 3339
+            #           members_only: false
+            #           minigame_type:
+            #             !SaberStrike
+            #             saber_strike_stage_id: 1
+            #           zone_template_guid: 200
+            #           score_to_credits_expression: 0
+            #         # Mega Enemies
+            #         - guid: 609
+            #           name_id: 15043
+            #           description_id: 15047
+            #           min_players: 1
+            #           max_players: 1
+            #           start_sound_id: 3340
+            #           members_only: false
+            #           minigame_type:
+            #             !SaberStrike
+            #             saber_strike_stage_id: 1
+            #           zone_template_guid: 200
+            #           score_to_credits_expression: 0
+            #         # Score Attack
+            #         - guid: 674
+            #           name_id: 15041
+            #           description_id: 15045
+            #           min_players: 1
+            #           max_players: 1
+            #           start_sound_id: 3338
+            #           members_only: false
+            #           minigame_type:
+            #             !SaberStrike
+            #             saber_strike_stage_id: 1
+            #           zone_template_guid: 200
+            #           score_to_credits_expression: 0
+            #         # Time Attack
+            #         - guid: 675
+            #           name_id: 15040
+            #           description_id: 15044
+            #           min_players: 1
+            #           max_players: 1
+            #           start_sound_id: 3337
+            #           members_only: false
+            #           minigame_type:
+            #             !SaberStrike
+            #             saber_strike_stage_id: 1
+            #           zone_template_guid: 200
+            #           score_to_credits_expression: 0
+            # # Multiplayer
+            # - !StageGroup
+            #   guid: 10022
+            #   name_id: 19815
+            #   description_id: 14
+            #   icon_id: 373
+            #   stage_icon_id: 4503
+            #   members_only: false
+            #   require_previous_completed: false
+            #   show_stage_numbers: false
+            #   stage_select_map_name: starDestroyer
+            #   short_name: mp
+            #   stages:
+            #     # Coruscant Multiplayer
+            #     - !Stage
+            #       guid: 561
+            #       name_id: 44041
+            #       description_id: 15096
+            #       stage_icon_id: 380
+            #       start_screen_icon_id: 2089
+            #       min_players: 1
+            #       max_players: 1
+            #       difficulty: 1
+            #       start_sound_id: 2243
+            #       members_only: true
+            #       require_previous_completed: false
+            #       link_name: stage
+            #       short_name: stage03
+            #       minigame_type:
+            #         !SaberStrike
+            #         saber_strike_stage_id: 1
+            #       zone_template_guid: 200
+            #       score_to_credits_expression: 0
+            #     # Geonosis Multiplayer
+            #     - !Stage
+            #       guid: 564
+            #       name_id: 44042
+            #       description_id: 15097
+            #       stage_icon_id: 381
+            #       start_screen_icon_id: 2090
+            #       min_players: 1
+            #       max_players: 1
+            #       difficulty: 1
+            #       start_sound_id: 2244
+            #       members_only: true
+            #       require_previous_completed: false
+            #       link_name: stage
+            #       short_name: stage02
+            #       minigame_type:
+            #         !SaberStrike
+            #         saber_strike_stage_id: 1
+            #       zone_template_guid: 200
+            #       score_to_credits_expression: 0
+            #     # Outer Rim Multiplayer
+            #     - !Stage
+            #       guid: 567
+            #       name_id: 44043
+            #       description_id: 15098
+            #       stage_icon_id: 379
+            #       start_screen_icon_id: 2091
+            #       min_players: 1
+            #       max_players: 1
+            #       difficulty: 1
+            #       start_sound_id: 2245
+            #       members_only: false
+            #       require_previous_completed: false
+            #       link_name: stage
+            #       short_name: stage01
+            #       minigame_type:
+            #         !SaberStrike
+            #         saber_strike_stage_id: 1
+            #       zone_template_guid: 200
+            #       score_to_credits_expression: 0
 
       # Hasbro Attack Shuttle
       - guid: 1032
