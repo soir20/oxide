@@ -820,7 +820,7 @@ categories:
 
       # Republic Defender
       - guid: 1002
-        name_id: 61
+        name_id: 1029
         description_id: 0
         members_only: false
         is_flash: false
@@ -835,7 +835,7 @@ categories:
         stage_group:
           # Republic Defender
           guid: 1
-          name_id: 61
+          name_id: 1029
           description_id: 0
           icon_id: 375
           stage_icon_id: 375
